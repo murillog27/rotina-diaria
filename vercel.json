@@ -1,0 +1,56 @@
+{
+  "version": 2,
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/funil", "destination": "/funil/index.html" },
+    { "source": "/funil/", "destination": "/funil/index.html" },
+    { "source": "/app", "destination": "/app/index.html" },
+    { "source": "/app/(.*)", "destination": "/app/index.html" },
+    { "source": "/teste", "destination": "/app/index.html" },
+    { "source": "/teste/(.*)", "destination": "/app/index.html" },
+    { "source": "/bem-vinda", "destination": "/app/index.html" },
+    { "source": "/preparo", "destination": "/app/index.html" },
+    { "source": "/hoje", "destination": "/app/index.html" },
+    { "source": "/dia/(.*)", "destination": "/app/index.html" },
+    { "source": "/graduacao", "destination": "/app/index.html" },
+    { "source": "/bonus/(.*)", "destination": "/app/index.html" },
+    { "source": "/exercicio/(.*)", "destination": "/app/index.html" },
+    { "source": "/biblioteca", "destination": "/app/index.html" },
+    { "source": "/recomendados", "destination": "/app/index.html" },
+    { "source": "/recomendados/(.*)", "destination": "/app/index.html" },
+    { "source": "/ajustes", "destination": "/app/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/funil/imagens/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/funil/video/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/media/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    }
+  ]
+}
