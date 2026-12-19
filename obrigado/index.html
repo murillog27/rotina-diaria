@@ -1,11 +1,15 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#160b24">
-<meta name="robots" content="noindex, nofollow">
-<title>Obrigado! | Acesso Liberado</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#ffffff" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Acesso Liberado · Desafio Bumbum Africano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
 <!-- TikTok Pixel (DCIGONRC77U0UO6UV23G) -->
 <script>
 !function (w, d, t) {
@@ -13,104 +17,343 @@
   ttq.load('DCIGONRC77U0UO6UV23G');
   ttq.page();
 }(window, document, 'ttq');
-function ttqTrack(ev, data, opts){ try { if(window.ttq) window.ttq.track(ev, data, opts); } catch(e){} }
 </script>
+
 <style>
-*{box-sizing:border-box}
-h1,h2,h3,p{text-wrap:balance}
-body{margin:0;font-family:system-ui,-apple-system,Arial,Helvetica,sans-serif;background:#160b24;color:#fff;line-height:1.5;min-height:100dvh;overflow-x:hidden}
-header{background:#160b24;border-bottom:1px solid #472c6b}
-.topo{max-width:1020px;margin:0 auto;padding:16px;display:flex;align-items:center;justify-content:space-between}
-.logo{font-weight:900;font-size:20px;letter-spacing:.06em;color:#fff}
-.logo span{color:#ff4d94}
-.selo{font-size:11px;font-weight:800;text-align:right;line-height:1.3;color:#c4b5d4}
-.selo b{color:#7ed957}
-.faixa{background:#ff4d94;color:#fff;text-align:center;font-size:13px;font-weight:700;padding:9px 12px}
-.wrap{max-width:620px;margin:0 auto;padding:32px 16px 40px}
-.card{background:#2a1442;border:1px solid #472c6b;border-radius:16px;padding:28px 24px;box-shadow:0 4px 18px rgba(0,0,0,.3);text-align:center}
-.check{width:72px;height:72px;border-radius:50%;background:#13f418;color:#fff;font-size:38px;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 24px rgba(19,244,24,.5)}
-h1{font-size:26px;margin:0 0 8px;color:#fff}
-p{color:#cdb9e0}
-.btn{display:block;width:100%;max-width:400px;margin:20px auto 12px;background:#13f418;color:#082209;border-radius:999px;padding:18px 24px;font-size:17px;font-weight:900;text-transform:uppercase;text-decoration:none;box-shadow:0 0 22px rgba(19,244,24,.45);line-height:1.25}
-.passos{text-align:left;max-width:420px;margin:22px auto 10px}
-.passos div{padding:8px 0;border-top:1px solid #472c6b}
-.passos b{color:#ff4d94}
-.small{font-size:12px;color:#9c8ab3}
-footer{background:#1e1033;color:#c4b5d4;text-align:center;padding:22px 16px;font-size:13px}
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --panel: #f6f6f9;
+    --border: #ececf2;
+    --ink: #1a1a2e;
+    --body: #5f5f73;
+    --muted: #7b7b8f;
+    --brand: #ec6e9f;
+    --brand-hover: #e05589;
+    --brand-soft: #fdf1f6;
+    --brand-line: #f8d3e2;
+    --ok: #1b7a43;
+    --ok-soft: #eafaf0;
+  }
+  html, body {
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+  .page {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 20px 20px 56px;
+  }
+  .steps-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .steps-bar span {
+    height: 4px;
+    border-radius: 999px;
+    background: var(--brand);
+  }
+  .step-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+  .hero {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+  .brand-logo {
+    width: 68px;
+    height: 68px;
+    border-radius: 18px;
+    object-fit: cover;
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  h1 {
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-transform: uppercase;
+  }
+  .lead {
+    font-size: 15px;
+    color: var(--body);
+    margin-bottom: 22px;
+  }
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--ok-soft);
+    color: var(--ok);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  .app-card {
+    background: var(--brand-soft);
+    border: 1px solid var(--brand-line);
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 28px;
+  }
+  .app-card h2 {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .app-card p {
+    font-size: 14px;
+    color: var(--body);
+    margin-bottom: 16px;
+  }
+  .cta-primary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 15px 20px;
+    border-radius: 14px;
+    background: var(--brand);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.15s ease, transform 0.12s ease;
+  }
+  .cta-primary:hover { background: var(--brand-hover); }
+  .cta-primary:active { transform: scale(0.99); }
+  .app-url-hint {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+    word-break: break-all;
+  }
+  .section-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 26px 0 12px;
+  }
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .item-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 16px;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .item-card:hover {
+    border-color: var(--brand);
+    background: #fffafc;
+  }
+  .item-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: var(--panel);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .item-body {
+    flex: 1;
+    min-width: 0;
+  }
+  .item-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.25;
+  }
+  .item-desc {
+    font-size: 13px;
+    color: var(--body);
+    margin-top: 2px;
+  }
+  .item-action {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--brand);
+    flex-shrink: 0;
+  }
+  .steps-list {
+    background: var(--panel);
+    border-radius: 16px;
+    padding: 16px 18px;
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 13.5px;
+    color: var(--body);
+  }
+  .steps-list strong { color: var(--ink); }
+  footer {
+    margin-top: 32px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+  }
 </style>
 </head>
 <body>
-<header>
-  <div class="topo">
-    <div class="logo">🍑 MÉTODO <span>BUMBUM AFRICANO</span></div>
-    <div class="selo">PAGAMENTO<br><b>100% SEGURO</b></div>
-  </div>
-  <div class="faixa">GARANTIA INCONDICIONAL DE 45 DIAS: se não gostar, devolvemos 100% do valor.</div>
-</header>
+  <main class="page">
+    <div class="steps-bar"><span></span><span></span><span></span></div>
+    <div class="step-label">Passo 3 de 3 · Acesso Liberado</div>
 
-<div class="wrap">
-  <div class="card">
-    <div class="check">✓</div>
-    <h1 id="titulo">Pagamento confirmado!</h1>
-    <p><strong>Parabéns pela sua compra! 🎉</strong></p>
-    <p>Seu acesso ao aplicativo de treino <strong>Desafio Bumbum Africano (28 Dias)</strong> já está liberado agora mesmo:</p>
+    <div class="status-pill">✓ Pagamento confirmado</div>
 
-    <a class="btn" href="https://bumbum-africanodda.vercel.app/app">ACESSAR MEU APP DE TREINO AGORA →</a>
-
-    
-    <div style="margin-top:22px;text-align:left;max-width:420px;margin-left:auto;margin-right:auto;background:#1d0d2b;border:1px solid #472c6b;border-radius:14px;padding:16px;">
-      <div style="font-size:13px;font-weight:800;color:#ff4d94;text-transform:uppercase;margin-bottom:10px;">📚 Seus Materiais &amp; Bônus em PDF</div>
-      <div style="display:flex;flex-direction:column;gap:8px;font-size:14px;">
-        <a href="../materiais/Protocolo-Firmeza-21.pdf" download style="color:#fff;text-decoration:none;background:#2a1442;padding:10px 12px;border-radius:10px;border:1px solid #472c6b;">⬇ Protocolo Firmeza 21 (PDF)</a>
-        <a href="../materiais/Zero-Celulite-30-Dias.pdf" download style="color:#fff;text-decoration:none;background:#2a1442;padding:10px 12px;border-radius:10px;border:1px solid #472c6b;">⬇ Zero Celulite em 30 Dias (PDF)</a>
-        <a href="../materiais/Cha-Seca-Barriga-7-Dias.pdf" download style="color:#fff;text-decoration:none;background:#2a1442;padding:10px 12px;border-radius:10px;border:1px solid #472c6b;">⬇ Chá Seca Barriga — 7 Dias (PDF)</a>
-        <a href="../materiais/Codigo-da-Pele-Firme-25-Receitas.pdf" download style="color:#fff;text-decoration:none;background:#2a1442;padding:10px 12px;border-radius:10px;border:1px solid #472c6b;">⬇ Código da Pele Firme — 25 Receitas (PDF)</a>
-        <a href="../materiais/Guia-Clube-VIP-Bumbum-Africano.pdf" download style="color:#fff;text-decoration:none;background:#2a1442;padding:10px 12px;border-radius:10px;border:1px solid #472c6b;">⬇ Guia Clube VIP — 28 Dias (PDF)</a>
+    <div class="hero">
+      <img class="brand-logo" src="logo-produto.jpg" alt="Desafio Bumbum Africano" />
+      <div>
+        <div class="kicker">Tudo pronto para começar</div>
+        <h1 id="titulo">SEU ACESSO ESTÁ LIBERADO</h1>
       </div>
     </div>
 
-    <div class="passos">
-      <div><b>1.</b> Toque no botão verde acima para abrir seu aplicativo guiado agora mesmo.</div>
-      <div><b>2.</b> Salve o aplicativo na tela inicial do seu celular para treinar todos os dias em 8 minutos.</div>
-      <div><b>3.</b> Uma cópia da confirmação também foi enviada para o seu e-mail de compra.</div>
+    <p class="lead">
+      Seu aplicativo de treinos guiados de 8 minutos por dia e todos os seus materiais em PDF já estão disponíveis abaixo.
+    </p>
+
+    <section class="app-card">
+      <h2>Aplicativo Desafio Bumbum Africano</h2>
+      <p>Abra agora o seu plano personalizado de 28 dias, com vídeos passo a passo para treinar em casa.</p>
+      <a class="cta-primary" href="https://bumbum-africanodda.vercel.app/app">Abrir aplicativo de treino →</a>
+      <div class="app-url-hint">Salve este link: https://bumbum-africanodda.vercel.app/app</div>
+    </section>
+
+    <div class="section-title">Seus materiais e bônus em PDF</div>
+    <div class="list">
+      <a class="item-card" href="../materiais/Protocolo-Firmeza-21.pdf" download>
+        <div class="item-icon">✨</div>
+        <div class="item-body">
+          <div class="item-title">Protocolo Firmeza 21</div>
+          <div class="item-desc">Guia de 21 dias para firmeza, colágeno e sustentação.</div>
+        </div>
+        <div class="item-action">Baixar PDF</div>
+      </a>
+
+      <a class="item-card" href="../materiais/Zero-Celulite-30-Dias.pdf" download>
+        <div class="item-icon">🌿</div>
+        <div class="item-body">
+          <div class="item-title">Zero Celulite em 30 Dias</div>
+          <div class="item-desc">Drenagem express em casa e rotina anti-inflamatória.</div>
+        </div>
+        <div class="item-action">Baixar PDF</div>
+      </a>
+
+      <a class="item-card" href="../materiais/Cha-Seca-Barriga-7-Dias.pdf" download>
+        <div class="item-icon">🍵</div>
+        <div class="item-body">
+          <div class="item-title">Chá Seca Barriga — 7 Dias</div>
+          <div class="item-desc">7 combinações naturais para desinchar e afinar a cintura.</div>
+        </div>
+        <div class="item-action">Baixar PDF</div>
+      </a>
+
+      <a class="item-card" href="../materiais/Codigo-da-Pele-Firme-25-Receitas.pdf" download>
+        <div class="item-icon">🥗</div>
+        <div class="item-body">
+          <div class="item-title">Código da Pele Firme (25 Receitas)</div>
+          <div class="item-desc">Receitas rápidas e proteicas para firmeza de dentro pra fora.</div>
+        </div>
+        <div class="item-action">Baixar PDF</div>
+      </a>
+
+      <a class="item-card" href="../materiais/Guia-Clube-VIP-Bumbum-Africano.pdf" download>
+        <div class="item-icon">🏆</div>
+        <div class="item-body">
+          <div class="item-title">Guia Clube VIP — 28 Dias</div>
+          <div class="item-desc">Mapa de constância, progressão semanal e checklist diário.</div>
+        </div>
+        <div class="item-action">Baixar PDF</div>
+      </a>
     </div>
-    <p class="small" id="pedido"></p>
-  </div>
-</div>
 
-<footer>
-  Método Bumbum Africano · Todos os direitos reservados<br>
-  Compra 100% Segura · Garantia Incondicional de 45 Dias
-</footer>
+    <div class="steps-list">
+      <div><strong>1.</strong> Toque em <strong>Abrir aplicativo de treino</strong> acima para iniciar o Dia 1 agora.</div>
+      <div><strong>2.</strong> Adicione o app à tela inicial do celular para abrir com um toque todos os dias.</div>
+      <div><strong>3.</strong> Os PDFs também contêm o link direto do app caso queira acessar depois pelo e-mail.</div>
+    </div>
 
-<script>
-const q = new URLSearchParams(location.search);
-const email = q.get('email'), pedido = q.get('pedido'), status = q.get('status');
-if (pedido) document.getElementById('pedido').textContent = 'Pedido: ' + pedido;
-if (status !== 'pendente') {
-  const dedupKey = 'ttq_paid_' + (pedido || 'default');
-  if (!sessionStorage.getItem(dedupKey)) {
-    sessionStorage.setItem(dedupKey, '1');
-    const totalParam = parseFloat(q.get('total') || '');
-    const valorCompra = (totalParam > 0 ? (totalParam > 500 ? totalParam / 100 : totalParam) : 37.90);
-    (async function(){
-      try {
-        if (window.ttq && email) {
-          const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(email.trim().toLowerCase()));
-          const em = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
-          ttq.identify({ email: em, external_id: em });
-        }
-      } catch (e) {}
-      ttqTrack('CompletePayment', {
-        value: valorCompra,
-        currency: 'BRL',
-        content_type: 'product',
-        content_name: 'Método Bumbum Africano',
-        contents: [{ content_id: 'MBA-001', content_name: 'Método Bumbum Africano', price: valorCompra, quantity: 1 }]
-      }, pedido ? { event_id: 'purchase-' + pedido } : undefined);
-    })();
-  }
-}
-</script>
+    <footer>
+      <p id="pedido" style="margin-bottom:6px;"></p>
+      Desafio Bumbum Africano · Garantia Incondicional de 45 Dias
+    </footer>
+  </main>
+
+  <script>
+    const q = new URLSearchParams(location.search);
+    const email = q.get('email'), pedido = q.get('pedido'), status = q.get('status');
+    if (pedido) document.getElementById('pedido').textContent = 'Pedido: ' + pedido;
+    if (status !== 'pendente') {
+      const dedupKey = 'ttq_paid_' + (pedido || 'default');
+      if (!sessionStorage.getItem(dedupKey)) {
+        sessionStorage.setItem(dedupKey, '1');
+        const totalParam = parseFloat(q.get('total') || '');
+        const valorCompra = (totalParam > 0 ? (totalParam > 500 ? totalParam / 100 : totalParam) : 37.90);
+        (async function(){
+          try {
+            if (window.ttq && email) {
+              const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(email.trim().toLowerCase()));
+              const em = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+              ttq.identify({ email: em, external_id: em });
+            }
+            if (window.ttq) {
+              window.ttq.track('CompletePayment', {
+                value: valorCompra,
+                currency: 'BRL',
+                content_type: 'product',
+                content_name: 'Método Bumbum Africano',
+                contents: [{ content_id: 'MBA-001', content_name: 'Método Bumbum Africano', price: valorCompra, quantity: 1 }]
+              }, pedido ? { event_id: 'purchase-' + pedido } : undefined);
+            }
+          } catch (e) {}
+        })();
+      }
+    }
+  </script>
 </body>
 </html>
