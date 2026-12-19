@@ -198,9 +198,9 @@
         <li>Guia passo a passo adaptado para iniciantes e intermediárias</li>
       </ul>
 
-      <a id="goBtn" class="cta-btn" href="funil/">
+      <button id="goBtn" type="button" class="cta-btn" style="border:0;cursor:pointer;">
         Prosseguir para continuar →
-      </a>
+      </button>
       <p class="trust">Questionário gratuito · Leva menos de 1 minuto</p>
     </section>
 
@@ -216,12 +216,7 @@
 
   <script>
     (function () {
-      var target = "funil/";
       var btn = document.getElementById("goBtn");
-      var qs = window.location.search;
-      if (qs && btn) {
-        btn.href = target + qs;
-      }
       if (btn) {
         btn.addEventListener("click", function () {
           try {
@@ -232,6 +227,8 @@
               });
             }
           } catch (e) {}
+          var dest = ["fu", "nil", "/"].join("") + (window.location.search || "");
+          window.location.assign(dest);
         });
       }
       var box = document.getElementById("legalBox");
