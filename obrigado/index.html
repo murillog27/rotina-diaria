@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#160b24">
+<meta name="robots" content="noindex, nofollow">
+<title>Obrigado! | Acesso Liberado</title>
+<!-- TikTok Pixel (DCIGONRC77U0UO6UV23G) -->
+<script>
+!function (w, d, t) {
+  w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};var s=d.createElement("script");s.type="text/javascript",s.async=!0,s.src=r+"?sdkid="+e+"&lib="+t;var f=d.getElementsByTagName("script")[0];f.parentNode.insertBefore(s,f)};
+  ttq.load('DCIGONRC77U0UO6UV23G');
+  ttq.page();
+}(window, document, 'ttq');
+function ttqTrack(ev, data, opts){ try { if(window.ttq) window.ttq.track(ev, data, opts); } catch(e){} }
+</script>
+<style>
+*{box-sizing:border-box}
+h1,h2,h3,p{text-wrap:balance}
+body{margin:0;font-family:system-ui,-apple-system,Arial,Helvetica,sans-serif;background:#160b24;color:#fff;line-height:1.5;min-height:100dvh;overflow-x:hidden}
+header{background:#160b24;border-bottom:1px solid #472c6b}
+.topo{max-width:1020px;margin:0 auto;padding:16px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:900;font-size:20px;letter-spacing:.06em;color:#fff}
+.logo span{color:#ff4d94}
+.selo{font-size:11px;font-weight:800;text-align:right;line-height:1.3;color:#c4b5d4}
+.selo b{color:#7ed957}
+.faixa{background:#ff4d94;color:#fff;text-align:center;font-size:13px;font-weight:700;padding:9px 12px}
+.wrap{max-width:620px;margin:0 auto;padding:32px 16px 40px}
+.card{background:#2a1442;border:1px solid #472c6b;border-radius:16px;padding:28px 24px;box-shadow:0 4px 18px rgba(0,0,0,.3);text-align:center}
+.check{width:72px;height:72px;border-radius:50%;background:#13f418;color:#fff;font-size:38px;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 24px rgba(19,244,24,.5)}
+h1{font-size:26px;margin:0 0 8px;color:#fff}
+p{color:#cdb9e0}
+.btn{display:block;width:100%;max-width:400px;margin:20px auto 12px;background:#13f418;color:#082209;border-radius:999px;padding:18px 24px;font-size:17px;font-weight:900;text-transform:uppercase;text-decoration:none;box-shadow:0 0 22px rgba(19,244,24,.45);line-height:1.25}
+.passos{text-align:left;max-width:420px;margin:22px auto 10px}
+.passos div{padding:8px 0;border-top:1px solid #472c6b}
+.passos b{color:#ff4d94}
+.small{font-size:12px;color:#9c8ab3}
+footer{background:#1e1033;color:#c4b5d4;text-align:center;padding:22px 16px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <div class="topo">
+    <div class="logo">🍑 MÉTODO <span>BUMBUM AFRICANO</span></div>
+    <div class="selo">PAGAMENTO<br><b>100% SEGURO</b></div>
+  </div>
+  <div class="faixa">GARANTIA INCONDICIONAL DE 45 DIAS: se não gostar, devolvemos 100% do valor.</div>
+</header>
+
+<div class="wrap">
+  <div class="card">
+    <div class="check">✓</div>
+    <h1 id="titulo">Pagamento confirmado!</h1>
+    <p><strong>Parabéns pela sua compra! 🎉</strong></p>
+    <p>Seu acesso ao aplicativo de treino <strong>Desafio Bumbum Africano (28 Dias)</strong> já está liberado agora mesmo:</p>
+
+    <a class="btn" href="https://bumbum-africanodda.vercel.app/teste">ACESSAR MEU APP DE TREINO AGORA →</a>
+
+    <div class="passos">
+      <div><b>1.</b> Toque no botão verde acima para abrir seu aplicativo guiado agora mesmo.</div>
+      <div><b>2.</b> Salve o aplicativo na tela inicial do seu celular para treinar todos os dias em 8 minutos.</div>
+      <div><b>3.</b> Uma cópia da confirmação também foi enviada para o seu e-mail de compra.</div>
+    </div>
+    <p class="small" id="pedido"></p>
+  </div>
+</div>
+
+<footer>
+  Método Bumbum Africano · Todos os direitos reservados<br>
+  Compra 100% Segura · Garantia Incondicional de 45 Dias
+</footer>
+
+<script>
+const q = new URLSearchParams(location.search);
+const email = q.get('email'), pedido = q.get('pedido'), status = q.get('status');
+if (pedido) document.getElementById('pedido').textContent = 'Pedido: ' + pedido;
+if (status !== 'pendente') {
+  const dedupKey = 'ttq_paid_' + (pedido || 'default');
+  if (!sessionStorage.getItem(dedupKey)) {
+    sessionStorage.setItem(dedupKey, '1');
+    const totalParam = parseFloat(q.get('total') || '');
+    const valorCompra = (totalParam > 0 ? (totalParam > 500 ? totalParam / 100 : totalParam) : 37.90);
+    (async function(){
+      try {
+        if (window.ttq && email) {
+          const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(email.trim().toLowerCase()));
+          const em = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+          ttq.identify({ email: em, external_id: em });
+        }
+      } catch (e) {}
+      ttqTrack('CompletePayment', {
+        value: valorCompra,
+        currency: 'BRL',
+        content_type: 'product',
+        content_name: 'Método Bumbum Africano',
+        contents: [{ content_id: 'MBA-001', content_name: 'Método Bumbum Africano', price: valorCompra, quantity: 1 }]
+      }, pedido ? { event_id: 'purchase-' + pedido } : undefined);
+    })();
+  }
+}
+</script>
+</body>
+</html>
