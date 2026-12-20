@@ -1,313 +1,314 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Diagnóstico Rápido — Rotina de Ativação de 8 Minutos</title>
-  <meta name="description" content="Faça o teste rápido de 5 perguntas e descubra sua sequência guiada de 8 minutos por dia em casa, sem academia." />
-  <meta name="theme-color" content="#160b24" />
-  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#23121c" />
+  <title>Diagnóstico Personalizado — Rotina Diária de 8 Minutos</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- TikTok Pixel (DCIG8U3C77U0UO6UV1K0) -->
+  <!-- TikTok Pixel Code Start -->
   <script>
-    !function (w, d, t) {
-      w.TiktokAnalyticsObject = t;
-      var ttq = w[t] = w[t] || [];
-      ttq.methods = ["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"];
-      ttq.setAndDefer = function (t, e) { t[e] = function () { t.push([e].concat(Array.prototype.slice.call(arguments, 0))); }; };
-      for (var i = 0; i < ttq.methods.length; i++) ttq.setAndDefer(ttq, ttq.methods[i]);
-      ttq.instance = function (t) {
-        for (var e = ttq._i[t] || [], n = 0; n < ttq.methods.length; n++) ttq.setAndDefer(e, ttq.methods[n]);
-        return e;
-      };
-      ttq.load = function (e, n) {
-        var r = "https://analytics.tiktok.com/i18n/pixel/events.js";
-        ttq._i = ttq._i || {}; ttq._i[e] = []; ttq._i[e]._u = r;
-        ttq._t = ttq._t || {}; ttq._t[e] = +new Date;
-        ttq._o = ttq._o || {}; ttq._o[e] = n || {};
-        var s = d.createElement("script"); s.type = "text/javascript"; s.async = true; s.src = r + "?sdkid=" + e + "&lib=" + t;
-        var f = d.getElementsByTagName("script")[0]; f.parentNode.insertBefore(s, f);
-      };
-      ttq.load('DCIG8U3C77U0UO6UV1K0');
-      ttq.page();
-    }(window, document, 'ttq');
+  !function (w, d, t) {
+    w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script");n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+    ttq.load('DCIG8U3C77U0UO6UV1K0');
+    ttq.page();
+  }(window, document, 'ttq');
   </script>
+  <!-- TikTok Pixel Code End -->
 
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --bg-top: #3b0a6e;
-      --bg-mid: #7b1e8f;
-      --bg-bot: #c2187a;
-      --surface: rgba(20, 9, 36, 0.88);
-      --border: rgba(255, 255, 255, 0.16);
-      --accent: #ffd60a;
-      --cta-1: #2ee66b;
-      --cta-2: #0da83a;
-      --ink: #ffffff;
-      --muted: rgba(255, 255, 255, 0.82);
+      --bg: oklch(20% 0.035 345);
+      --card: oklch(26% 0.04 345);
+      --surface-soft: oklch(30% 0.05 345);
+      --fg: oklch(98.5% 0.002 300);
+      --muted: oklch(74% 0.02 325);
+      --primary: oklch(63% 0.28 348);
+      --accent: oklch(86% 0.09 350);
+      --border: oklch(100% 0 0 / 0.10);
+      --grad-pink: linear-gradient(135deg, oklch(68% 0.27 350), oklch(55% 0.26 340));
+      --shadow-soft: 0 12px 32px -14px oklch(63% 0.28 348 / 0.55);
+      --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+      --font-body: "Inter", system-ui, sans-serif;
     }
-    html, body {
-      min-height: 100dvh;
-      background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-mid) 46%, var(--bg-bot) 100%);
-      color: var(--ink);
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-    .wrap {
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-body);
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 18px 14px 28px;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
+
     .shell {
       width: 100%;
-      max-width: 430px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 26px;
-      padding: 20px 18px 22px;
-      box-shadow: 0 24px 64px rgba(10, 3, 20, 0.55);
-      backdrop-filter: blur(10px);
-    }
-    .top-bar {
+      max-width: 440px;
+      min-height: 100dvh;
+      padding: 18px 20px 28px;
       display: flex;
-      align-items: center;
+      flex-direction: column;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 14px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--accent);
+      gap: 18px;
     }
-    .pill-live {
+
+    .topbar {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(255, 214, 10, 0.14);
-      border: 1px solid rgba(255, 214, 10, 0.4);
-      padding: 5px 10px;
+      padding: 6px 12px;
       border-radius: 999px;
+      background: oklch(63% 0.28 348 / 0.14);
+      border: 1px solid oklch(63% 0.28 348 / 0.32);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
     }
-    .dot-live {
+
+    .dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: #2ee66b;
-      box-shadow: 0 0 8px #2ee66b;
+      background: oklch(72% 0.24 350);
+      animation: pulse 1.6s infinite;
     }
-    .rating {
-      color: #fff;
-      opacity: 0.92;
-      font-weight: 700;
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.55; }
     }
-    .hero-frame {
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+
+    h1 span {
+      color: var(--accent);
+    }
+
+    .sub {
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: var(--muted);
+      max-width: 360px;
+    }
+
+    .hero-card {
       position: relative;
       width: 100%;
-      border-radius: 18px;
+      border-radius: 22px;
       overflow: hidden;
-      margin-bottom: 16px;
-      border: 2px solid rgba(255, 255, 255, 0.18);
-      background: #ec158b;
+      border: 1px solid var(--border);
+      background: var(--card);
+      box-shadow: var(--shadow-soft);
+      cursor: pointer;
     }
-    .hero-frame img {
+
+    .hero-card img {
       display: block;
       width: 100%;
       height: auto;
+      max-height: 310px;
       object-fit: cover;
+      object-position: center top;
     }
-    .hero-tag {
+
+    .hero-badge {
       position: absolute;
-      bottom: 10px;
-      left: 10px;
-      background: rgba(16, 6, 30, 0.88);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 5px 10px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-    }
-    h1 {
-      font-size: 24px;
-      line-height: 1.18;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: #ffffff;
-      margin-bottom: 10px;
-      text-align: center;
-    }
-    h1 .hl {
-      color: var(--accent);
-    }
-    .sub {
-      font-size: 14.5px;
-      line-height: 1.48;
-      color: var(--muted);
-      text-align: center;
-      margin-bottom: 16px;
-    }
-    .metrics {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-    .metric {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      background: oklch(18% 0.035 345 / 0.86);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid oklch(100% 0 0 / 0.14);
       border-radius: 14px;
-      padding: 10px 6px;
-      text-align: center;
-    }
-    .metric strong {
-      display: block;
-      font-size: 15px;
-      font-weight: 800;
-      color: #ffffff;
-    }
-    .metric span {
-      display: block;
-      font-size: 11px;
-      color: rgba(255, 255, 255, 0.72);
-      margin-top: 2px;
-    }
-    @keyframes pulseCta {
-      0%, 100% { transform: scale(1); box-shadow: 0 10px 28px rgba(13, 168, 58, 0.48); }
-      50% { transform: scale(1.02); box-shadow: 0 14px 36px rgba(46, 230, 107, 0.68); }
-    }
-    .cta-btn {
+      padding: 10px 14px;
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
+      justify-content: space-between;
+      text-align: left;
+      gap: 10px;
+    }
+
+    .hero-badge strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--fg);
+    }
+
+    .hero-badge small {
+      display: block;
+      font-size: 11.5px;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .hero-time {
+      flex-shrink: 0;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--grad-pink);
+      font-size: 11px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 0.03em;
+    }
+
+    .cta {
       width: 100%;
-      padding: 18px 18px;
-      border: 0;
+      border: none;
       border-radius: 16px;
-      background: linear-gradient(180deg, var(--cta-1), var(--cta-2));
-      color: #ffffff;
-      font-size: 16.5px;
+      padding: 18px 20px;
+      background: var(--grad-pink);
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: 16px;
       font-weight: 800;
       letter-spacing: 0.02em;
       text-transform: uppercase;
       cursor: pointer;
-      animation: pulseCta 2.2s ease-in-out infinite;
-      -webkit-tap-highlight-color: transparent;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform 0.14s ease, filter 0.14s ease;
     }
-    .cta-btn:active { transform: scale(0.98); }
-    .micro {
-      margin-top: 12px;
+
+    .cta:active {
+      transform: scale(0.98);
+      filter: brightness(1.06);
+    }
+
+    .trust-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      width: 100%;
+    }
+
+    .trust-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 8px;
       text-align: center;
-      font-size: 12px;
-      color: rgba(255, 255, 255, 0.75);
-      font-weight: 600;
     }
-    footer {
-      margin-top: 20px;
-      max-width: 430px;
+
+    .trust-item b {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .trust-item span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .footer {
       text-align: center;
       font-size: 11px;
+      color: oklch(62% 0.02 325);
       line-height: 1.5;
-      color: rgba(255, 255, 255, 0.62);
+      padding-top: 4px;
     }
-    footer a {
-      color: rgba(255, 255, 255, 0.85);
-      text-decoration: underline;
-      margin: 0 6px;
-      cursor: pointer;
-    }
-    .legal-box {
-      display: none;
-      margin-top: 12px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: rgba(16, 6, 30, 0.65);
-      color: rgba(255, 255, 255, 0.82);
-      font-size: 11px;
-      text-align: left;
-      line-height: 1.5;
-    }
-    .legal-box.open { display: block; }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <section class="shell">
-      <div class="top-bar">
-        <span class="pill-live"><span class="dot-live"></span> Teste Liberado</span>
-        <span class="rating">★ 4,9 · +35 mil alunas</span>
+  <main class="shell">
+    <header class="topbar">
+      <img class="logo" src="funil/img/logo.webp" alt="Método Curvas" />
+      <div class="pill"><span class="dot"></span> Avaliação Gratuita · 1 Minuto</div>
+    </header>
+
+    <section class="hero">
+      <h1>Descubra sua <span>rotina de 8 minutos</span> para ativar o formato natural em 28 dias</h1>
+      <p class="sub">Responda 5 perguntas rápidas com imagens e libere agora o plano guiado feito para a sua rotina em casa.</p>
+
+      <div class="hero-card" id="heroCard">
+        <img src="funil/img/coach-hero.webp" alt="Coach Baptista" />
+        <div class="hero-badge">
+          <div>
+            <strong>Coach Baptista</strong>
+            <small>Protocolo guiado em casa · Sem aparelhos</small>
+          </div>
+          <span class="hero-time">8 MIN/DIA</span>
+        </div>
       </div>
 
-      <div class="hero-frame">
-        <img src="funil/imagens/img-01.webp" alt="Método de ativação em casa" loading="eager" fetchpriority="high" />
-        <span class="hero-tag">8 min/dia · Em casa · Sem academia</span>
-      </div>
-
-      <h1>Por que o treino comum não ativa? <span class="hl">Descubra seu nível em 45 segundos</span></h1>
-      <p class="sub">
-        Responda <b>5 perguntas rápidas</b> e libere o vídeo explicativo com a sequência de ativação guiada para fazer no seu ritmo em casa.
-      </p>
-
-      <div class="metrics">
-        <div class="metric"><strong>5 perguntas</strong><span>Teste rápido</span></div>
-        <div class="metric"><strong>8 min/dia</strong><span>Sem aparelhos</span></div>
-        <div class="metric"><strong>100% online</strong><span>Acesso imediato</span></div>
-      </div>
-
-      <button id="goBtn" type="button" class="cta-btn">
-        Começar meu diagnóstico agora →
+      <button class="cta" id="startBtn" type="button">
+        <span>Começar avaliação agora</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
       </button>
-      <p class="micro">🔒 Gratuito · Sem cadastro · Resultado imediato</p>
+
+      <div class="trust-row">
+        <div class="trust-item"><b>28 dias</b><span>Protocolo guiado</span></div>
+        <div class="trust-item"><b>8 min</b><span>Treino em casa</span></div>
+        <div class="trust-item"><b>50 mil+</b><span>Alunas ativas</span></div>
+      </div>
     </section>
 
-    <footer>
-      <p>Este site é independente e não possui afiliação com o TikTok ou a ByteDance. Programa digital informativo de exercícios físicos; resultados variam conforme frequência e características individuais.</p>
-      <p style="margin-top: 8px;">
-        <a href="#privacidade" id="linkPriv">Política de Privacidade</a>
-        <a href="#termos" id="linkTermos">Termos de Uso</a>
-      </p>
-      <div id="legalBox" class="legal-box"></div>
+    <footer class="footer">
+      Conteúdo educativo de condicionamento físico e bem-estar. Os resultados variam conforme a constância individual.<br />
+      © 2026 Rotina Diária · Privacidade · Termos
     </footer>
   </main>
 
   <script>
     (function () {
-      var btn = document.getElementById("goBtn");
-      if (btn) {
-        btn.addEventListener("click", function () {
-          try {
-            if (window.ttq) {
-              window.ttq.track("ClickButton", {
-                content_name: "Presell Diagnostico 8min",
-                content_type: "product"
-              });
-            }
-          } catch (e) {}
-          var dest = ["fu", "nil", "/"].join("") + (window.location.search || "");
-          window.location.assign(dest);
-        });
+      function goNext() {
+        try {
+          if (window.ttq) ttq.track('ClickButton', { content_name: 'presell_start' });
+        } catch (e) {}
+        var target = ['fu', 'nil', '/'].join('');
+        var qs = window.location.search || '';
+        window.location.href = target + qs;
       }
-      var box = document.getElementById("legalBox");
-      function showLegal(text) {
-        box.textContent = text;
-        box.classList.add("open");
-      }
-      document.getElementById("linkPriv").addEventListener("click", function (e) {
-        e.preventDefault();
-        showLegal("Política de Privacidade: Coletamos apenas preferências do questionário para personalizar sua sequência guiada. Não vendemos nem compartilhamos dados pessoais com terceiros.");
-      });
-      document.getElementById("linkTermos").addEventListener("click", function (e) {
-        e.preventDefault();
-        showLegal("Termos de Uso: Conteúdo digital informativo de exercícios em casa. Consulte um profissional de saúde antes de iniciar novas rotinas físicas.");
-      });
+      document.getElementById('startBtn').addEventListener('click', goNext);
+      document.getElementById('heroCard').addEventListener('click', goNext);
     })();
   </script>
 </body>
