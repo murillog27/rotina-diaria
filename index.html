@@ -3,10 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Avaliação Rápida — Rotina Guiada de 8 Minutos em Casa</title>
-  <meta name="description" content="Responda ao questionário rápido e receba sua sequência diária de 8 minutos de mobilidade e bem-estar para praticar em casa." />
-  <meta name="theme-color" content="#140c24" />
+  <title>Diagnóstico Rápido — Rotina de Ativação de 8 Minutos</title>
+  <meta name="description" content="Faça o teste rápido de 5 perguntas e descubra sua sequência guiada de 8 minutos por dia em casa, sem academia." />
+  <meta name="theme-color" content="#160b24" />
   <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- TikTok Pixel (DCIG8U3C77U0UO6UV1K0) -->
   <script>
@@ -36,19 +39,22 @@
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --bg: #120b20;
-      --card: #1d1333;
-      --border: rgba(236, 72, 153, 0.28);
-      --cta: #16a34a;
-      --cta-hover: #15803d;
-      --text: #f8fafc;
-      --muted: #cbd5e1;
+      --bg-top: #3b0a6e;
+      --bg-mid: #7b1e8f;
+      --bg-bot: #c2187a;
+      --surface: rgba(20, 9, 36, 0.88);
+      --border: rgba(255, 255, 255, 0.16);
+      --accent: #ffd60a;
+      --cta-1: #2ee66b;
+      --cta-2: #0da83a;
+      --ink: #ffffff;
+      --muted: rgba(255, 255, 255, 0.82);
     }
     html, body {
       min-height: 100dvh;
-      background: radial-gradient(circle at top, #2a1447 0%, var(--bg) 62%);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-mid) 46%, var(--bg-bot) 100%);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       -webkit-font-smoothing: antialiased;
     }
     .wrap {
@@ -57,78 +63,125 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px 18px 32px;
+      padding: 18px 14px 28px;
     }
-    .card {
+    .shell {
       width: 100%;
-      max-width: 440px;
-      background: var(--card);
+      max-width: 430px;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 28px 22px 26px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-      text-align: center;
+      border-radius: 26px;
+      padding: 20px 18px 22px;
+      box-shadow: 0 24px 64px rgba(10, 3, 20, 0.55);
+      backdrop-filter: blur(10px);
     }
-    .badge {
-      display: inline-block;
-      background: rgba(236, 72, 153, 0.16);
-      border: 1px solid rgba(236, 72, 153, 0.45);
-      color: #f9a8d4;
-      font-size: 12px;
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 18px;
+      color: var(--accent);
     }
-    h1 {
-      font-size: 25px;
-      line-height: 1.22;
-      font-weight: 800;
-      color: #ffffff;
-      margin-bottom: 12px;
-      text-wrap: balance;
-    }
-    h1 span { color: #f472b6; }
-    .sub {
-      font-size: 15px;
-      line-height: 1.5;
-      color: var(--muted);
-      margin-bottom: 22px;
-    }
-    .checks {
-      list-style: none;
-      text-align: left;
-      background: rgba(255, 255, 255, 0.04);
-      border-radius: 16px;
-      padding: 14px 16px;
-      margin-bottom: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 14px;
-      color: #e2e8f0;
-    }
-    .checks li {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      line-height: 1.35;
-    }
-    .checks li::before {
-      content: "✓";
-      flex: 0 0 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: rgba(22, 163, 74, 0.22);
-      color: #4ade80;
-      font-weight: 800;
-      font-size: 12px;
+    .pill-live {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      margin-top: 1px;
+      gap: 6px;
+      background: rgba(255, 214, 10, 0.14);
+      border: 1px solid rgba(255, 214, 10, 0.4);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+    .dot-live {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #2ee66b;
+      box-shadow: 0 0 8px #2ee66b;
+    }
+    .rating {
+      color: #fff;
+      opacity: 0.92;
+      font-weight: 700;
+    }
+    .hero-frame {
+      position: relative;
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      background: #ec158b;
+    }
+    .hero-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+    .hero-tag {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(16, 6, 30, 0.88);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    h1 {
+      font-size: 24px;
+      line-height: 1.18;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    h1 .hl {
+      color: var(--accent);
+    }
+    .sub {
+      font-size: 14.5px;
+      line-height: 1.48;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .metric {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+    .metric strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .metric span {
+      display: block;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.72);
+      margin-top: 2px;
+    }
+    @keyframes pulseCta {
+      0%, 100% { transform: scale(1); box-shadow: 0 10px 28px rgba(13, 168, 58, 0.48); }
+      50% { transform: scale(1.02); box-shadow: 0 14px 36px rgba(46, 230, 107, 0.68); }
     }
     .cta-btn {
       display: flex;
@@ -136,46 +189,48 @@
       justify-content: center;
       gap: 8px;
       width: 100%;
-      padding: 18px 20px;
-      border-radius: 999px;
-      background: var(--cta);
+      padding: 18px 18px;
+      border: 0;
+      border-radius: 16px;
+      background: linear-gradient(180deg, var(--cta-1), var(--cta-2));
       color: #ffffff;
-      font-size: 17px;
+      font-size: 16.5px;
       font-weight: 800;
       letter-spacing: 0.02em;
-      text-decoration: none;
       text-transform: uppercase;
-      box-shadow: 0 10px 28px rgba(22, 163, 74, 0.42);
-      transition: transform 0.15s ease, background 0.15s ease;
+      cursor: pointer;
+      animation: pulseCta 2.2s ease-in-out infinite;
       -webkit-tap-highlight-color: transparent;
     }
-    .cta-btn:active { transform: scale(0.98); background: var(--cta-hover); }
-    .trust {
-      margin-top: 14px;
+    .cta-btn:active { transform: scale(0.98); }
+    .micro {
+      margin-top: 12px;
+      text-align: center;
       font-size: 12px;
-      color: #94a3b8;
+      color: rgba(255, 255, 255, 0.75);
+      font-weight: 600;
     }
     footer {
-      margin-top: 24px;
-      max-width: 440px;
+      margin-top: 20px;
+      max-width: 430px;
       text-align: center;
       font-size: 11px;
       line-height: 1.5;
-      color: #64748b;
+      color: rgba(255, 255, 255, 0.62);
     }
     footer a {
-      color: #94a3b8;
+      color: rgba(255, 255, 255, 0.85);
       text-decoration: underline;
       margin: 0 6px;
       cursor: pointer;
     }
     .legal-box {
       display: none;
-      margin-top: 14px;
+      margin-top: 12px;
       padding: 12px 14px;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.04);
-      color: #94a3b8;
+      background: rgba(16, 6, 30, 0.65);
+      color: rgba(255, 255, 255, 0.82);
       font-size: 11px;
       text-align: left;
       line-height: 1.5;
@@ -185,27 +240,36 @@
 </head>
 <body>
   <main class="wrap">
-    <section class="card">
-      <div class="badge">Bem-Estar & Mobilidade · 8 Min/Dia</div>
-      <h1>Sua rotina guiada de <span>mobilidade e bem-estar em casa</span> está pronta</h1>
+    <section class="shell">
+      <div class="top-bar">
+        <span class="pill-live"><span class="dot-live"></span> Teste Liberado</span>
+        <span class="rating">★ 4,9 · +35 mil alunas</span>
+      </div>
+
+      <div class="hero-frame">
+        <img src="funil/imagens/img-01.webp" alt="Método de ativação em casa" loading="eager" fetchpriority="high" />
+        <span class="hero-tag">8 min/dia · Em casa · Sem academia</span>
+      </div>
+
+      <h1>Por que o treino comum não ativa? <span class="hl">Descubra seu nível em 45 segundos</span></h1>
       <p class="sub">
-        Responda ao questionário rápido na próxima página para montar sua sequência diária de 8 minutos de movimentos guiados, no seu ritmo e no conforto de casa.
+        Responda <b>5 perguntas rápidas</b> e libere o vídeo explicativo com a sequência de ativação guiada para fazer no seu ritmo em casa.
       </p>
 
-      <ul class="checks">
-        <li>Movimentos práticos de mobilidade e postura para o dia a dia</li>
-        <li>Apenas 8 minutos por dia para encaixar na sua agenda</li>
-        <li>Guia passo a passo adaptado para iniciantes e intermediárias</li>
-      </ul>
+      <div class="metrics">
+        <div class="metric"><strong>5 perguntas</strong><span>Teste rápido</span></div>
+        <div class="metric"><strong>8 min/dia</strong><span>Sem aparelhos</span></div>
+        <div class="metric"><strong>100% online</strong><span>Acesso imediato</span></div>
+      </div>
 
-      <button id="goBtn" type="button" class="cta-btn" style="border:0;cursor:pointer;">
-        Prosseguir para continuar →
+      <button id="goBtn" type="button" class="cta-btn">
+        Começar meu diagnóstico agora →
       </button>
-      <p class="trust">Questionário gratuito · Leva menos de 1 minuto</p>
+      <p class="micro">🔒 Gratuito · Sem cadastro · Resultado imediato</p>
     </section>
 
     <footer>
-      <p>Este site é independente e não possui afiliação com o TikTok ou a ByteDance. Conteúdo informativo de bem-estar e rotina diária.</p>
+      <p>Este site é independente e não possui afiliação com o TikTok ou a ByteDance. Programa digital informativo de exercícios físicos; resultados variam conforme frequência e características individuais.</p>
       <p style="margin-top: 8px;">
         <a href="#privacidade" id="linkPriv">Política de Privacidade</a>
         <a href="#termos" id="linkTermos">Termos de Uso</a>
@@ -222,7 +286,7 @@
           try {
             if (window.ttq) {
               window.ttq.track("ClickButton", {
-                content_name: "Presell Prosseguir Rotina Diaria",
+                content_name: "Presell Diagnostico 8min",
                 content_type: "product"
               });
             }
@@ -238,11 +302,11 @@
       }
       document.getElementById("linkPriv").addEventListener("click", function (e) {
         e.preventDefault();
-        showLegal("Política de Privacidade: Coletamos apenas preferências básicas do questionário para personalizar sua experiência de navegação. Não vendemos nem compartilhamos dados pessoais com terceiros.");
+        showLegal("Política de Privacidade: Coletamos apenas preferências do questionário para personalizar sua sequência guiada. Não vendemos nem compartilhamos dados pessoais com terceiros.");
       });
       document.getElementById("linkTermos").addEventListener("click", function (e) {
         e.preventDefault();
-        showLegal("Termos de Uso: Este conteúdo tem caráter informativo e educacional sobre rotina de mobilidade e bem-estar em casa. Consulte um profissional de saúde antes de iniciar novas atividades físicas.");
+        showLegal("Termos de Uso: Conteúdo digital informativo de exercícios em casa. Consulte um profissional de saúde antes de iniciar novas rotinas físicas.");
       });
     })();
   </script>
