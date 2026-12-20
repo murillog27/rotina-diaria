@@ -147,7 +147,7 @@ html[data-ab="b"] #o .t .cd{background:transparent;color:#160b24;padding:0;margi
 <li><span aria-hidden="true" class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 border-line"></span><span class="text-sm font-bold uppercase tracking-wide text-muted">Calculando seu potencial</span></li>
 </ul></div></main></div></section>
 <section class="tela" id="tela-vsl" data-tela="vsl" hidden><div class="flex flex-col fundo-vsl"><div class="mx-auto flex w-full max-w-md flex-col"><main class="step-in rodape-seguro flex w-full flex-col px-5 pt-4 pb-0 "><div class="flex flex-col gap-4"><span class="self-center rounded-full bg-brand-bright px-5 py-2 text-center text-[11px] font-extrabold uppercase tracking-[0.14em] text-white shadow-glow">🎯 ACESSO EXCLUSIVO CONFIRMADO</span><h1 class="text-center text-4xl font-extrabold uppercase leading-tight tracking-tight text-white">VOCÊ FOI <strong class="font-extrabold text-brand-bright">SELECIONADA!</strong></h1><p class="-mt-1 text-center text-sm leading-relaxed text-night-body">Seu vídeo já começou, assista<br>e desbloqueie o protocolo.</p><div class="mx-auto w-full max-w-[340px] overflow-hidden rounded-2xl"><div class="h-full w-full">
-<!-- ===== COLE AQUI O CÓDIGO DO VTURB (a parte <vturb-smartplayer ...></vturb-smartplayer> + o <script> dele) ===== -->
+<!-- ===== COLE AQUI O CÓDIGO DO VTURB (a parte  + o <script> dele) ===== -->
 <div id="vturb-container"></div>
 <!-- ===== FIM DO CÓDIGO DO VTURB ===== -->
 </div></div></div></main></div></div></section>
@@ -157,7 +157,7 @@ html[data-ab="b"] #o .t .cd{background:transparent;color:#160b24;padding:0;margi
 
 </div>
 <script>
-  var OFERTA_APOS_SEGUNDOS = 510;
+  var OFERTA_APOS_SEGUNDOS = 495;
   var CHECKOUT_URL = "https://pay.kirvano.com/988ba774-ae3a-4e16-a0d0-bf9a8c8f2cba";
   function mostrarOferta(){ if(window.clarityTagEtapa) window.clarityTagEtapa('funil-oferta'); document.getElementById('oferta').style.display='block'; if(window.iniciarTimerOferta) window.iniciarTimerOferta(); }
   /* O player só é criado em carregarPlayer(), ao chegar na VSL — o displayHiddenElements é registrado lá. */
@@ -195,7 +195,7 @@ html[data-ab="b"] #o .t .cd{background:transparent;color:#160b24;padding:0;margi
   document.querySelectorAll('#o .cd').forEach(function (e) { e.textContent = '09:58'; });
   function tela(id) { return document.getElementById('tela-' + id); }
   function prog(n, pct) {
-    return '<div class="ref-prog"><div class="ref-prog-top"><span>Pergunta ' + n + ' de 13</span><span>' + pct + '%</span></div>' +
+    return '<div class="ref-prog"><div class="ref-prog-top"><span>Pergunta ' + n + ' de 5</span><span>' + pct + '%</span></div>' +
       '<div class="ref-bar" role="progressbar" aria-label="Progresso do teste" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pct + '%"></i></div></div>';
   }
   function opcoes(lista) {
@@ -234,14 +234,14 @@ html[data-ab="b"] #o .t .cd{background:transparent;color:#160b24;padding:0;margi
     }, 2600);
   })();
 
-  pergunta('q1', 1, 8, 'Você está satisfeita com o tamanho e formato do seu bumbum hoje?', [
+  pergunta('q1', 1, 20, 'Você está satisfeita com o tamanho e formato do seu bumbum hoje?', [
     ['😔', 'Não muito, queria que ele fosse maior e mais empinado'],
     ['😐', 'Às vezes, mas sei que poderia melhorar muito']]);
   pergunta('q2', 2, 15, 'Você já tentou algum método para aumentar o bumbum e não viu resultado?', [
     ['😔', 'Sim, já tentei de tudo e nada funcionou'],
     ['🤔', 'Já tentei algumas coisas, mas sem consistência'],
     ['😊', 'Não, essa seria a primeira vez']]);
-  pergunta('q3', 3, 23, 'O que você mais quer conquistar nos próximos 28 dias?', [
+  pergunta('q3', 2, 40, 'O que você mais quer conquistar nos próximos 28 dias?', [
     ['🍑', 'Bumbum maior e com mais volume'],
     ['⬆️', 'Bumbum empinado e durinho'],
     ['✨', 'Reduzir celulite e flacidez'],
@@ -254,11 +254,11 @@ html[data-ab="b"] #o .t .cd{background:transparent;color:#160b24;padding:0;margi
     ['😔', 'Baixa, evito me olhar muito'],
     ['😐', 'Média, tem dias bons e ruins'],
     ['😊', 'Alta, me sinto bem comigo']]);
-  pergunta('q6', 6, 46, 'Você sente vergonha de usar roupas justas, biquíni ou short curto?', [
+  pergunta('q6', 3, 60, 'Você sente vergonha de usar roupas justas, biquíni ou short curto?', [
     ['😔', 'Sim, evito ao máximo'],
     ['😐', 'Às vezes me sinto insegura'],
     ['😊', 'Não, uso sem problema']]);
-  pergunta('q7', 7, 54, 'Quantos dias por semana você conseguiria dedicar 8 minutos para treinar em casa?', [
+  pergunta('q7', 4, 80, 'Quantos dias por semana você conseguiria dedicar 8 minutos para treinar em casa?', [
     ['📅', '2 vezes por semana'],
     ['📅', '3 vezes por semana'],
     ['📅', '5 vezes por semana'],
@@ -269,7 +269,7 @@ html[data-ab="b"] #o .t .cd{background:transparent;color:#160b24;padding:0;margi
     ['✅', 'Como de forma saudável na maior parte do tempo']]);
 
   /* Idade: só registra, não ramifica o conteúdo (igual à variante A). */
-  tela('q9').innerHTML = '<div>' + prog(9, 69) + '<main class="ref-wrap" style="padding-top:6px"><div class="ref-card">' +
+  tela('q9').innerHTML = '<div>' + prog(4, 85) + '<main class="ref-wrap" style="padding-top:6px"><div class="ref-card">' +
     '<h1 class="ref-q">Qual é a sua faixa de idade?</h1><div class="ref-age">' +
     [['img-16', '18 a 29 anos'], ['img-17', '30 a 39 anos'], ['img-18', '40 a 49 anos'], ['img-19', '50 anos ou mais']]
       .map(function (a) {
@@ -277,14 +277,14 @@ html[data-ab="b"] #o .t .cd{background:transparent;color:#160b24;padding:0;margi
       }).join('') +
     '</div></div></main></div>';
 
-  tela('info').innerHTML = '<div>' + prog(9, 69) + '<main class="ref-wrap" style="padding-top:10px"><span class="ref-badge">⚠️ Você sabia?</span>' +
+  tela('info').innerHTML = '<div>' + prog(4, 85) + '<main class="ref-wrap" style="padding-top:10px"><span class="ref-badge">⚠️ Você sabia?</span>' +
     '<h1 class="ref-h" style="text-transform:none">Seu glúteo pode estar <span class="y">“adormecido”</span> 😴</h1>' +
     '<p class="ref-body">A maioria das mulheres não ativa o glúteo corretamente nos exercícios comuns — por isso treina, treina e <b>não vê resultado</b>.</p>' +
     '<p class="ref-body">O Método Bumbum Africano <b>“acorda” o músculo</b> com ativação específica nos <b>primeiros 7 dias</b>, antes de trabalhar volume e definição.</p>' +
     '<button type="button" class="ref-cta">😮 Não sabia disso!</button>' +
     '<button type="button" class="ref-cta ref-cta-alt">🤔 Já tinha ouvido falar</button></main></div>';
 
-  tela('resultado').innerHTML = '<div>' + prog(9, 69) + '<main class="ref-wrap" style="padding-top:10px"><span class="ref-badge">🔍 Seu diagnóstico</span>' +
+  tela('resultado').innerHTML = '<div>' + prog(4, 85) + '<main class="ref-wrap" style="padding-top:10px"><span class="ref-badge">🔍 Seu diagnóstico</span>' +
     '<h1 class="ref-h" style="text-transform:none">Seu perfil: Glúteo Adormecido + <span class="y">Potencial Alto de Evolução</span> 🚀</h1>' +
     '<p class="ref-body">Com base nas suas respostas, seu glúteo está pouco ativado e sem o estímulo correto — é por isso que ele não evolui. Mas o seu <b>potencial de resposta nos próximos 28 dias é alto</b> seguindo o protocolo.</p>' +
     '<div class="ref-checks"><p><span class="ck">✓</span>Ativação muscular: baixa (precisa acordar o glúteo)</p>' +
@@ -306,7 +306,7 @@ html[data-ab="b"] #o .t .cd{background:transparent;color:#160b24;padding:0;margi
     ['💸', 'Falta de dinheiro para academia'],
     ['😔', 'Falta de motivação e rotina'],
     ['🤷', 'Não sei por onde começar']]);
-  pergunta('q13', 13, 100, 'Você está pronta para transformar seu bumbum nos próximos 28 dias?', [
+  pergunta('q13', 5, 100, 'Você está pronta para transformar seu bumbum nos próximos 28 dias?', [
     ['🔥', 'Sim! Estou pronta para começar agora'],
     ['💪', 'Sim, quero muito essa mudança'],
     ['🤔', 'Ainda estou pensando']]);
@@ -329,8 +329,8 @@ html[data-ab="b"] #o .t .cd{background:transparent;color:#160b24;padding:0;margi
 <script>
 
 (function(){
-  var NEXT = {"landing": "coach", "coach": "q1", "q1": "q2", "q2": "q3", "q3": "q4", "q4": "q5", "q5": "q6", "q6": "q7", "q7": "q8", "q8": "q9", "q9": "info", "info": "resultado", "resultado": "q10", "q10": "q11", "q11": "q12", "q12": "q13", "q13": "loading"};
-  var atual = "landing";
+  var NEXT = {"landing": "q1", "coach": "q1", "q1": "q3", "q3": "q6", "q6": "q7", "q7": "info", "info": "resultado", "resultado": "q13", "q13": "loading"};
+  var atual = "q1";
 
   function telas(){ return document.querySelectorAll('.tela'); }
   function porId(id){ return document.getElementById('tela-'+id); }
@@ -421,7 +421,7 @@ html[data-ab="b"] #o .t .cd{background:transparent;color:#160b24;padding:0;margi
         clearInterval(loadTimer);
         setTimeout(function(){ mostrar('vsl'); }, 400);
       }
-    }, 60);
+    }, 25);
   }
 
   // ---- player da VSL ----
@@ -431,23 +431,73 @@ html[data-ab="b"] #o .t .cd{background:transparent;color:#160b24;padding:0;margi
     playerCarregado = true;
     var container = document.getElementById('vturb-container');
     if(!container) return;
-    // Cria o player SÓ AGORA — antes disso o script do VTurb nem é carregado,
-    // então o vídeo não pode começar por trás do quiz.
-    container.innerHTML = '<vturb-smartplayer id="vid-6b176e7040cbcfe123435ff3" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;"><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 178.21782178217822% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer>';
-    var pl = container.querySelector('vturb-smartplayer');
-    pl.addEventListener('player:ready', function(){
-      try { pl.displayHiddenElements(OFERTA_APOS_SEGUNDOS, ['#oferta'], { persist: true }); } catch(e){}
-      // O botão "ACESSAR MÉTODO COMPLETO" não está no site — é o CTA configurado dentro do VTurb.
-      // Se ele aparecer no DOM da página, esconde: a oferta já tem o botão "OBTER BUMBUM AFRICANO AGORA".
-      // Se ele estiver dentro do iframe do player, só dá para tirar no painel do VTurb (ver README).
-      var esconderCtaVturb = function(){ document.querySelectorAll('a,button').forEach(function(el){ if(el.textContent && el.textContent.trim().toUpperCase().indexOf('ACESSAR MÉTODO COMPLETO')>=0){ el.style.display='none'; } }); };
-      try { new MutationObserver(esconderCtaVturb).observe(document.body,{childList:true,subtree:true}); } catch(e){}
-      esconderCtaVturb();
+    container.innerHTML =
+      '<div id="vsl-wrap" style="position:relative;width:100%;max-width:400px;margin:0 auto;aspect-ratio:9/16;background:#000;border-radius:14px;overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.45);user-select:none;-webkit-user-select:none">' +
+        '<video id="vsl-video" src="video/vsl.mp4" poster="imagens/vsl-poster.jpg" playsinline webkit-playsinline preload="auto" disablePictureInPicture controlsList="nodownload noplaybackrate nofullscreen" style="width:100%;height:100%;object-fit:cover;display:block;pointer-events:none"></video>' +
+        '<div id="vsl-shield" style="position:absolute;inset:0;z-index:4;background:transparent"></div>' +
+        '<div id="vsl-overlay" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(0,0,0,.42);cursor:pointer;z-index:6">' +
+          '<div style="background:linear-gradient(180deg,#2ee66b,#0da83a);color:#fff;padding:18px 26px;border-radius:16px;text-align:center;box-shadow:0 10px 30px rgba(13,168,58,.6);max-width:86%;border:2px solid rgba(255,255,255,.35)">' +
+            '<div style="font-size:34px;line-height:1;margin-bottom:6px">🔊</div>' +
+            '<div style="font-size:15px;font-weight:800;letter-spacing:.03em;text-transform:uppercase">Seu vídeo já começou</div>' +
+            '<div style="font-size:13px;font-weight:600;opacity:.95;margin-top:3px">Toque aqui para ativar o som</div>' +
+          '</div>' +
+        '</div>' +
+        '<div style="position:absolute;left:0;right:0;bottom:0;height:7px;background:rgba(255,255,255,.2);z-index:5;pointer-events:none">' +
+          '<div id="vsl-bar" style="height:100%;width:0%;background:linear-gradient(90deg,#2ee66b,#ffd60a);box-shadow:0 0 10px rgba(46,230,107,.8);transition:width .25s linear"></div>' +
+        '</div>' +
+      '</div>';
+    var vid = document.getElementById('vsl-video');
+    var ov = document.getElementById('vsl-overlay');
+    var bar = document.getElementById('vsl-bar');
+    var iniciado = false;
+    var ofertaMostrada = false;
+    var maxTime = 0;
+
+    try {
+      if (new URLSearchParams(location.search).get('unlock') === '1') {
+        ofertaMostrada = true;
+        mostrarOferta();
+      }
+    } catch(e) {}
+
+    // Autoplay mudo em background (efeito VTurb)
+    vid.muted = true;
+    vid.play().catch(function(){});
+
+    ov.addEventListener('click', function(){
+      iniciado = true;
+      ov.style.display = 'none';
+      vid.currentTime = 0;
+      maxTime = 0;
+      vid.muted = false;
+      vid.play().catch(function(){});
     });
-    var s=document.createElement("script");
-    s.src="https://scripts.converteai.net/f28be421-8f23-4440-88f8-d567063d193b/players/6b176e7040cbcfe123435ff3/v4/player.js";
-    s.async=!0;
-    document.head.appendChild(s);
+
+    // Bloqueio total de pause e skip/seek
+    vid.addEventListener('pause', function(){
+      if (iniciado && !vid.ended) {
+        vid.play().catch(function(){});
+      }
+    });
+    vid.addEventListener('seeking', function(){
+      if (iniciado && Math.abs(vid.currentTime - maxTime) > 1.5) {
+        vid.currentTime = maxTime;
+      }
+    });
+    vid.addEventListener('timeupdate', function(){
+      if (!iniciado) return;
+      if (vid.currentTime > maxTime) maxTime = vid.currentTime;
+      if (vid.duration && bar) {
+        var r = Math.min(1, vid.currentTime / vid.duration);
+        // Barra dinâmica estilo VTurb (rápida no início, desacelera no final)
+        var eased = Math.min(99.5, Math.pow(r, 0.45) * 100);
+        bar.style.width = eased.toFixed(1) + '%';
+      }
+      if (!ofertaMostrada && vid.currentTime >= OFERTA_APOS_SEGUNDOS) {
+        ofertaMostrada = true;
+        mostrarOferta();
+      }
+    });
   }
 
   // ---- voltar/avançar do navegador ----
@@ -456,7 +506,7 @@ html[data-ab="b"] #o .t .cd{background:transparent;color:#160b24;padding:0;margi
     if(porId(id)) mostrar(id, false);
   });
 
-  mostrar('landing', false);
+  mostrar('q1', false);
 })();
 
 </script>
