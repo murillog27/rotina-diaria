@@ -522,6 +522,60 @@
     }
 
     /* VSL Player (Local + Locked + Dynamic Progress Bar) */
+    .vsl-live-bar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin: 0 auto;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid oklch(63% 0.28 348 / 0.45);
+      background: oklch(63% 0.28 348 / 0.16);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ff3b6b;
+      box-shadow: 0 0 8px #ff3b6b;
+      animation: pulseCta 1.3s infinite;
+    }
+
+    .vsl-headline {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.22;
+      text-align: center;
+      letter-spacing: -0.02em;
+      color: var(--fg);
+      margin-top: -4px;
+    }
+
+    .vsl-headline span {
+      color: var(--accent);
+    }
+
+    .vsl-headline u {
+      text-decoration-color: var(--primary);
+      text-underline-offset: 3px;
+    }
+
+    .vsl-subhead {
+      text-align: center;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--muted);
+      margin-top: -8px;
+    }
+
     .vsl-banner {
       border-radius: 14px;
       border: 1px solid oklch(63% 0.28 348 / 0.35);
@@ -533,6 +587,10 @@
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--accent);
+    }
+
+    .glute-card img {
+      object-position: center 45%;
     }
 
     .vsl-wrap {
@@ -947,36 +1005,36 @@
       </div>
     </section>
 
-    <!-- STEP 2: VISUAL DESIRE GRID (PURE DOPAMINE) -->
+    <!-- STEP 2: VISUAL GLUTES DESIRE GRID (PURE DOPAMINE + BLACK COPY) -->
     <section class="step" data-step="2">
-      <p class="eyebrow">Etapa 2 · Seu Objetivo</p>
-      <h1 class="q-title">Como você quer ver seu <span>bumbum em 28 dias</span>?</h1>
-      <p class="q-sub">Escolha o resultado visual que você mais deseja conquistar.</p>
+      <p class="eyebrow">Etapa 2 · Desejo Oculto</p>
+      <h1 class="q-title">Qual desses <span>bumbuns você quer conquistar</span> em 28 dias?</h1>
+      <p class="q-sub">Toque no formato que faz você parar no espelho — vamos programar seu protocolo exatamente pra ele.</p>
 
       <div class="photo-grid">
-        <button class="photo-card" type="button" data-answer="goal" data-val="Empinado">
-          <img src="img/desejo-1.jpg" alt="Empinado" />
+        <button class="photo-card glute-card" type="button" data-answer="goal" data-val="Empinado">
+          <img src="img/gluteo-1.webp" alt="Bumbum Empinado" />
           <div class="photo-card-footer">
             <strong>Empinado</strong>
             <span class="arrow-pill">→</span>
           </div>
         </button>
-        <button class="photo-card" type="button" data-answer="goal" data-val="Esculpido">
-          <img src="img/desejo-2.jpg" alt="Esculpido" />
+        <button class="photo-card glute-card" type="button" data-answer="goal" data-val="Esculpido">
+          <img src="img/gluteo-2.webp" alt="Bumbum Esculpido" />
           <div class="photo-card-footer">
             <strong>Esculpido</strong>
             <span class="arrow-pill">→</span>
           </div>
         </button>
-        <button class="photo-card" type="button" data-answer="goal" data-val="Durinho">
-          <img src="img/desejo-3.jpg" alt="Durinho" />
+        <button class="photo-card glute-card" type="button" data-answer="goal" data-val="Durinho">
+          <img src="img/gluteo-3.webp" alt="Bumbum Durinho" />
           <div class="photo-card-footer">
             <strong>Durinho</strong>
             <span class="arrow-pill">→</span>
           </div>
         </button>
-        <button class="photo-card" type="button" data-answer="goal" data-val="Redondinho">
-          <img src="img/desejo-4.jpg" alt="Redondinho" />
+        <button class="photo-card glute-card" type="button" data-answer="goal" data-val="Redondinho">
+          <img src="img/gluteo-4.webp" alt="Bumbum Redondinho" />
           <div class="photo-card-footer">
             <strong>Redondinho</strong>
             <span class="arrow-pill">→</span>
@@ -985,19 +1043,19 @@
       </div>
     </section>
 
-    <!-- STEP 3: PAIN & IDENTIFICATION -->
+    <!-- STEP 3: VISCERAL PAIN & COMMON ENEMY -->
     <section class="step" data-step="3">
-      <p class="eyebrow">Etapa 3 · Diagnóstico</p>
-      <h1 class="q-title">O que mais te <span>incomoda hoje</span> ao vestir roupa justa?</h1>
-      <p class="q-sub">Isso define o foco principal da sua sequência de 8 minutos.</p>
+      <p class="eyebrow">Etapa 3 · A Verdade Que Ninguém Fala</p>
+      <h1 class="q-title">O que mais te dá <span>raiva quando você veste</span> uma calça justa ou biquíni?</h1>
+      <p class="q-sub">Seja sincera. 92% das mulheres sofrem caladas com um desses 4 travamentos:</p>
 
       <div class="option-list">
         <button class="opt-btn" type="button" data-answer="pain" data-val="volume">
           <div class="opt-left">
             <span class="opt-icon">🍑</span>
             <div class="opt-text">
-              <strong>Bumbum pequeno ou sem volume</strong>
-              <small>Sinto que falta projeção e formato arredondado</small>
+              <strong>Bumbum murcho, reto ou sem volume</strong>
+              <small>A calça jeans fica sobrando atrás e nada preenche</small>
             </div>
           </div>
           <span class="radio-dot"></span>
@@ -1007,8 +1065,8 @@
           <div class="opt-left">
             <span class="opt-icon">✨</span>
             <div class="opt-text">
-              <strong>Falta de firmeza e definição</strong>
-              <small>Quero deixar bem durinho e levantado</small>
+              <strong>Flacidez e caída que denuncia a idade</strong>
+              <small>Mesmo tentando treinar, continua mole e sem sustentação</small>
             </div>
           </div>
           <span class="radio-dot"></span>
@@ -1018,8 +1076,8 @@
           <div class="opt-left">
             <span class="opt-icon">🔥</span>
             <div class="opt-text">
-              <strong>Celulite e flacidez na região</strong>
-              <small>Evito biquíni ou short curto por insegurança</small>
+              <strong>Celulite marcada e "bumbum triste"</strong>
+              <small>Evito biquíni, short curto ou luz forte de costas</small>
             </div>
           </div>
           <span class="radio-dot"></span>
@@ -1029,8 +1087,8 @@
           <div class="opt-left">
             <span class="opt-icon">⚡</span>
             <div class="opt-text">
-              <strong>Tudo isso junto</strong>
-              <small>Quero uma transformação completa em 28 dias</small>
+              <strong>Agacho, treino e o bumbum não cresce</strong>
+              <small>A perna engrossa, o joelho dói e o glúteo segue travado</small>
             </div>
           </div>
           <span class="radio-dot"></span>
@@ -1038,17 +1096,17 @@
       </div>
     </section>
 
-    <!-- STEP 4: AUTHORITY + REAL TRANSFORMATIONS (DOPAMINE REWARD) -->
+    <!-- STEP 4: AGGRESSIVE AUTHORITY + UNIQUE MECHANISM -->
     <section class="step" data-step="4">
-      <p class="eyebrow">Prova Real · +50.000 Alunas</p>
-      <h1 class="q-title">Você está a <span>8 minutos por dia</span> desse resultado</h1>
+      <p class="eyebrow">Alerta · Prova Real em 28 Dias</p>
+      <h1 class="q-title">Por que <span>agachamento comum trava</span> o seu bumbum (e 8 min destravam)</h1>
 
       <div class="coach-card">
         <div class="coach-top">
           <img src="img/coach-baptista.webp" alt="Coach Baptista" />
           <div>
             <h3>Coach Baptista</h3>
-            <p>12 anos de experiência · +4M de seguidores</p>
+            <p>Criador do Protocolo · +50.000 alunas transformadas</p>
           </div>
         </div>
 
@@ -1060,29 +1118,29 @@
         </div>
 
         <p class="proof-stat">
-          <strong>Sem academia, sem pesos e sem dor no joelho.</strong> A ativação correta acorda as fibras adormecidas do glúteo em casa.
+          Enquanto a academia joga 70% da força na sua coxa, a <strong>ativação africana de 8 minutos</strong> acorda as fibras adormecidas do glúteo em casa — <strong>sem peso, sem silicone e sem sofrer 2h na academia.</strong>
         </p>
       </div>
 
       <button class="cta-btn" type="button" id="continueProofBtn">
-        <span>Continuar meu diagnóstico</span>
+        <span>Quero destravar meu glúteo agora</span>
         <span>→</span>
       </button>
     </section>
 
-    <!-- STEP 5: DAILY TIME (EASE DOPAMINE) -->
+    <!-- STEP 5: ZERO EXCUSES TIME -->
     <section class="step" data-step="5">
-      <p class="eyebrow">Etapa 5 · Sua Rotina</p>
-      <h1 class="q-title">Quanto tempo livre você tem <span>por dia em casa</span>?</h1>
-      <p class="q-sub">Nosso protocolo foi criado para quem tem a rotina corrida.</p>
+      <p class="eyebrow">Etapa 5 · Zero Desculpas</p>
+      <h1 class="q-title">Você consegue separar <span>8 minutos escondidos</span> no seu dia em casa?</h1>
+      <p class="q-sub">Menos tempo do que você passa rolando o celular antes de dormir.</p>
 
       <div class="option-list">
         <button class="opt-btn" type="button" data-answer="time" data-val="menos10">
           <div class="opt-left">
             <span class="opt-icon">⏱️</span>
             <div class="opt-text">
-              <strong>Menos de 10 minutos</strong>
-              <small>Ideal — o protocolo leva apenas 8 min/dia</small>
+              <strong>Sim, 8 minutos por dia eu faço fácil</strong>
+              <small>Consigo encaixar de manhã ou à noite sem falhar</small>
             </div>
           </div>
           <span class="radio-dot"></span>
@@ -1092,8 +1150,8 @@
           <div class="opt-left">
             <span class="opt-icon">🔥</span>
             <div class="opt-text">
-              <strong>10 a 20 minutos</strong>
-              <small>Perfeito para acelerar os resultados</small>
+              <strong>Tenho de 10 a 20 minutos livres</strong>
+              <small>Quero acelerar o resultado ao máximo possível</small>
             </div>
           </div>
           <span class="radio-dot"></span>
@@ -1103,8 +1161,8 @@
           <div class="opt-left">
             <span class="opt-icon">💪</span>
             <div class="opt-text">
-              <strong>Mais de 20 minutos</strong>
-              <small>Consigo fazer o treino + bônus de abdômen</small>
+              <strong>Tenho mais de 20 minutos</strong>
+              <small>Quero fazer o protocolo + bônus de abdômen junto</small>
             </div>
           </div>
           <span class="radio-dot"></span>
@@ -1112,11 +1170,11 @@
       </div>
     </section>
 
-    <!-- STEP 6: VISUAL COMMITMENT GRID (EMOTIONAL LOCK) -->
+    <!-- STEP 6: EMOTIONAL LOCK + SCARCITY -->
     <section class="step" data-step="6">
-      <p class="eyebrow">Última Etapa · Compromisso</p>
-      <h1 class="q-title">Você topa fazer <span>8 minutos por dia</span> nos próximos 28 dias?</h1>
-      <p class="q-sub">Toque na imagem que representa seu nível de decisão hoje.</p>
+      <p class="eyebrow">Última Etapa · Liberação do Vídeo</p>
+      <h1 class="q-title">Se eu te mostrar o <span>passo a passo exato</span> agora, você promete aplicar por 28 dias?</h1>
+      <p class="q-sub">Só liberamos o vídeo confidencial do Coach Baptista para quem está decidida a virar o jogo.</p>
 
       <div class="photo-grid">
         <button class="photo-card" type="button" data-answer="commit" data-val="100%">
@@ -1169,9 +1227,9 @@
         </div>
 
         <div class="check-steps">
-          <div class="check-row" id="chk1"><span class="check-dot">✓</span> Analisando seu biotipo e objetivo (<b id="goalMirror">Empinado</b>)</div>
-          <div class="check-row" id="chk2"><span class="check-dot">✓</span> Ajustando protocolo de 8 minutos em casa</div>
-          <div class="check-row" id="chk3"><span class="check-dot">✓</span> Liberando vídeo exclusivo do Coach Baptista</div>
+          <div class="check-row" id="chk1"><span class="check-dot">✓</span> Calculando bloqueio das fibras para bumbum <b id="goalMirror">Empinado</b></div>
+          <div class="check-row" id="chk2"><span class="check-dot">✓</span> Montando sequência africana de 8 min em casa</div>
+          <div class="check-row" id="chk3"><span class="check-dot">✓</span> Perfil APROVADO — liberando vídeo antes que saia do ar</div>
         </div>
 
         <div class="evo-card">
@@ -1186,9 +1244,14 @@
       </div>
     </section>
 
-    <!-- STEP 8: LOCAL LOCKED VSL + FULL METODOCURVAS OFFER STACK -->
+    <!-- STEP 8: LOCAL LOCKED VSL + BLACK C3 HEADLINE + FULL METODOCURVAS OFFER STACK -->
     <section class="step" data-step="8">
-      <div class="vsl-banner">✅ Diagnóstico liberado — Assista com o som ligado</div>
+      <div class="vsl-live-bar"><span class="live-dot"></span> Exibição limitada · <span id="liveCount">214</span> mulheres assistindo agora</div>
+
+      <h1 class="vsl-headline">
+        O <span>"Truque Africano de 8 Minutos"</span> que Empina e Arredonda o Bumbum em 28 Dias — <u>Sem Academia e Sem Agachamento</u>
+      </h1>
+      <p class="vsl-subhead">Assista com o som ligado: o acesso com 87% de desconto só libera no final do vídeo.</p>
 
       <div class="vsl-wrap" id="vslWrap">
         <video id="vslVideo" playsinline webkit-playsinline preload="auto" muted>
@@ -1462,6 +1525,14 @@
         var hintEl = document.getElementById('vslHint');
         var userStarted = false;
         var maxWatched = 0;
+
+        // Subtle live viewer fluctuation
+        var lc = document.getElementById('liveCount');
+        var baseViewers = 214;
+        setInterval(function () {
+          baseViewers = Math.max(189, Math.min(248, baseViewers + Math.floor(Math.random() * 5) - 2));
+          if (lc) lc.textContent = String(baseViewers);
+        }, 5200);
 
         // Autoplay muted preview right away
         vid.muted = true;
