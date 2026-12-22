@@ -115,14 +115,14 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 14px;
+      gap: 10px;
     }
 
     h1 {
       font-family: var(--font-display);
-      font-size: 26px;
+      font-size: 23px;
       font-weight: 800;
-      line-height: 1.18;
+      line-height: 1.16;
       letter-spacing: -0.02em;
     }
 
@@ -152,7 +152,7 @@
       display: block;
       width: 100%;
       height: auto;
-      max-height: 310px;
+      max-height: 205px;
       object-fit: cover;
       object-position: center top;
     }
@@ -318,6 +318,10 @@
       }
       document.getElementById('startBtn').addEventListener('click', goNext);
       document.getElementById('heroCard').addEventListener('click', goNext);
+      var pill = document.querySelector('.pill');
+      if (pill) { pill.style.cursor = 'pointer'; pill.addEventListener('click', goNext); }
+      var trust = document.querySelector('.trust-row');
+      if (trust) { trust.style.cursor = 'pointer'; trust.addEventListener('click', goNext); }
     })();
   </script>
 </body>
