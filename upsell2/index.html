@@ -53,8 +53,8 @@ footer{background:#1e1033;color:#c4b5d4;text-align:center;padding:22px 16px;font
   <div class="acoes" id="acoes">
     <div class="preco-tag">Por apenas R$ 19,90/mês · Cancele quando quiser</div>
     <div id="kirvano-upsell2-slot"></div>
-    <button class="btn-aceite" id="btnAceite" type="button">Quero acessar Clube VIP agora</button>
-    <button class="recusa" id="btnRecusa" type="button">Não, eu não quero aproveitar a oferta</button>
+    <button class="btn-aceite kirvano-payment-trigger" id="btnAceite" type="button">Quero acessar Clube VIP agora</button>
+    <button class="recusa kirvano-refuse-trigger" id="btnRecusa" type="button">Não, eu não quero aproveitar a oferta</button>
   </div>
 </div>
 
@@ -71,6 +71,9 @@ var qs = window.location.search || "";
 ttqTrack('ViewContent', {value:19.90,currency:'BRL',content_type:'product',content_name:'Clube VIP Bumbum Africano',contents:[{content_id:'MBA-VIP-001',content_name:'Clube VIP Bumbum Africano',price:19.90,quantity:1}]});
 
 document.getElementById('btnAceite').onclick = function(){
+  if (new URLSearchParams(window.location.search).get('kirvano_upsell')) {
+    return; /* One-Click Kirvano assume o clique */
+  }
   ttqTrack('InitiateCheckout', {value:19.90,currency:'BRL',content_type:'product',content_name:'Clube VIP Bumbum Africano',contents:[{content_id:'MBA-VIP-001',content_name:'Clube VIP Bumbum Africano',price:19.90,quantity:1}]});
   if (KIRVANO_UPSELL2_URL) {
     location.href = KIRVANO_UPSELL2_URL + (qs ? (KIRVANO_UPSELL2_URL.indexOf('?')>=0 ? '&' : '?') + qs.slice(1) : '');
@@ -80,6 +83,9 @@ document.getElementById('btnAceite').onclick = function(){
 };
 
 document.getElementById('btnRecusa').onclick = function(){
+  if (new URLSearchParams(window.location.search).get('kirvano_upsell')) {
+    return; /* One-Click Kirvano assume o clique */
+  }
   location.href = '../obrigado/' + qs;
 };
 
@@ -98,5 +104,13 @@ s.src = 'https://scripts.converteai.net/f28be421-8f23-4440-88f8-d567063d193b/pla
 s.async = true;
 document.head.appendChild(s);
 </script>
+
+<!-- Kirvano One-Click Upsell (estrategia gerada na aba Upsell, downsell e mais) -->
+<script>
+  var offer = "629525e6-5d5e-4825-8da6-999fba726099";
+  var nextPageURL = "https://murillog27.github.io/rotina-diaria/obrigado/";
+  var refusePageURL = "https://murillog27.github.io/rotina-diaria/obrigado/";
+</script>
+<script src="https://snippets.kirvano.com/upsell.min.js"></script>
 </body>
 </html>
