@@ -1297,7 +1297,7 @@
         var curQs = window.location.search || '';
         var goalParam = answers && answers.goal ? ('goal=' + encodeURIComponent(answers.goal)) : '';
         var nextQs = curQs ? (goalParam ? curQs + '&' + goalParam : curQs) : (goalParam ? '?' + goalParam : '');
-        window.location.href = '../tsl/' + nextQs;
+        window.location.href = '../vsl/' + nextQs;
       }
 
       function showStep(n) {
