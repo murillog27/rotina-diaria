@@ -1481,6 +1481,16 @@
       function showStep(n) {
         if (n < 1) n = 1;
         if (n > 8) n = 8;
+
+        var isForceVsl = (window.location.search || '').indexOf('vsl=1') !== -1;
+        if (n === 8 && !isForceVsl) {
+          var curQs = window.location.search || '';
+          var goalParam = answers && answers.goal ? ('goal=' + encodeURIComponent(answers.goal)) : '';
+          var nextQs = curQs ? (goalParam ? curQs + '&' + goalParam : curQs) : (goalParam ? '?' + goalParam : '');
+          window.location.href = '../tsl/' + nextQs;
+          return;
+        }
+
         isAdvancing = false;
         currentStep = n;
 
@@ -1513,18 +1523,17 @@
           if (backBtn) backBtn.classList.add('hidden');
           runLoader();
         } else {
-          var isForceVsl = (window.location.search || '').indexOf('vsl=1') !== -1;
-          if (!isForceVsl) {
-            var curQs = window.location.search || '';
-            var goalParam = answers && answers.goal ? ('goal=' + encodeURIComponent(answers.goal)) : '';
-            var nextQs = curQs ? (goalParam ? curQs + '&' + goalParam : curQs) : (goalParam ? '?' + goalParam : '');
-            window.location.href = '../tsl/' + nextQs;
-            return;
-          }
           if (quizHeader) quizHeader.style.display = 'none';
           initVsl();
         }
       }
+
+      window.addEventListener('pageshow', function (ev) {
+        if (ev.persisted && currentStep >= 7) {
+          loaderRunning = false;
+          showStep(6);
+        }
+      });
 
       // Bind photo & option buttons with instant dopamine micro-delay + double-tap lock
       var answerBtns = Array.prototype.slice.call(document.querySelectorAll('[data-answer]'));
