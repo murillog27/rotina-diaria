@@ -1047,7 +1047,7 @@
       }
       if (backCtaBtn) {
         backCtaBtn.addEventListener('click', function () {
-          window.goCheckout(BACKREDIRECT_URL, 27.90);
+          window.goCheckout(BACKREDIRECT_URL, 27.90, true);
         });
       }
 
@@ -1057,7 +1057,7 @@
         window.addEventListener('popstate', function (ev) {
           if (isGoingCheckout) return;
           if (ev.state && ev.state.tslBase) {
-            window.goCheckout(BACKREDIRECT_URL, 27.90);
+            window.goCheckout(BACKREDIRECT_URL, 27.90, true);
           }
         });
       } catch (e) {}
@@ -1092,29 +1092,41 @@
         }, { passive: true });
       });
 
-      window.goCheckout = function (customUrl, customVal) {
+      window.goCheckout = function (customUrl, customVal, isBackredirect) {
         isGoingCheckout = true;
         if (idleTimer) clearTimeout(idleTimer);
         var base = customUrl || CHECKOUT_URL;
         var val = typeof customVal === 'number' ? customVal : 37.90;
         try {
-          if (window.ttq) {
-            ttq.track('InitiateCheckout', {
-              content_id: 'MBA-001',
-              content_type: 'product',
-              content_name: 'Método Bumbum Africano',
-              value: val,
-              currency: 'BRL'
-            });
-          }
-          if (window.fbq) {
-            fbq('track', 'InitiateCheckout', {
-              content_ids: ['MBA-001'],
-              content_type: 'product',
-              content_name: 'Método Bumbum Africano',
-              value: val,
-              currency: 'BRL'
-            });
+          if (isBackredirect) {
+            if (window.ttq) {
+              ttq.track('BackRedirectCheckout', {
+                content_id: 'MBA-001',
+                content_type: 'product',
+                content_name: 'Método Bumbum Africano',
+                value: val,
+                currency: 'BRL'
+              });
+            }
+          } else {
+            if (window.ttq) {
+              ttq.track('InitiateCheckout', {
+                content_id: 'MBA-001',
+                content_type: 'product',
+                content_name: 'Método Bumbum Africano',
+                value: val,
+                currency: 'BRL'
+              });
+            }
+            if (window.fbq) {
+              fbq('track', 'InitiateCheckout', {
+                content_ids: ['MBA-001'],
+                content_type: 'product',
+                content_name: 'Método Bumbum Africano',
+                value: val,
+                currency: 'BRL'
+              });
+            }
           }
         } catch (e) {}
         var qsStr = window.location.search || '';
