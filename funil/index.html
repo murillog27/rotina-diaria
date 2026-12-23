@@ -205,7 +205,7 @@
       position: relative;
       border-radius: 18px;
       overflow: hidden;
-      border: 1.5px solid var(--border);
+      border: 1.5px solid oklch(63% 0.28 348 / 0.35);
       background: var(--card);
       cursor: pointer;
       display: flex;
@@ -213,6 +213,7 @@
       text-align: left;
       padding: 0;
       color: var(--fg);
+      box-shadow: 0 8px 20px -12px rgba(0,0,0,0.55);
       transition: transform 0.14s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
@@ -247,14 +248,16 @@
     }
 
     .photo-card-footer .arrow-pill {
-      width: 24px;
-      height: 24px;
+      width: 26px;
+      height: 26px;
       border-radius: 999px;
-      background: oklch(63% 0.28 348 / 0.18);
-      color: var(--accent);
+      background: var(--grad-pink);
+      color: #fff;
+      font-weight: 800;
       display: grid;
       place-items: center;
       flex-shrink: 0;
+      box-shadow: 0 4px 10px -4px oklch(63% 0.28 348 / 0.7);
     }
 
     .photo-card.selected .arrow-pill {
@@ -272,17 +275,18 @@
 
     .opt-btn {
       width: 100%;
-      border: 1.5px solid var(--border);
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
       background: var(--card);
       color: var(--fg);
       border-radius: 16px;
-      padding: 15px 16px;
+      padding: 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       text-align: left;
       cursor: pointer;
+      box-shadow: 0 6px 16px -12px rgba(0,0,0,0.5);
       transition: transform 0.12s ease, border-color 0.18s ease, background 0.18s ease;
     }
 
@@ -1044,14 +1048,14 @@
         <button class="photo-card glute-card" type="button" data-answer="goal" data-val="Empinado">
           <img src="img/gluteo-1.webp?v=2" alt="Bumbum Empinado" />
           <div class="photo-card-footer">
-            <strong>Empinado</strong>
+            <strong>Empinado e Alto</strong>
             <span class="arrow-pill">→</span>
           </div>
         </button>
         <button class="photo-card glute-card" type="button" data-answer="goal" data-val="Esculpido">
           <img src="img/gluteo-2.webp?v=2" alt="Bumbum Esculpido" />
           <div class="photo-card-footer">
-            <strong>Esculpido</strong>
+            <strong>Esculpido e Definido</strong>
             <span class="arrow-pill">→</span>
           </div>
         </button>
@@ -1065,7 +1069,7 @@
         <button class="photo-card glute-card" type="button" data-answer="goal" data-val="Redondinho">
           <img src="img/gluteo-4.webp?v=2" alt="Bumbum Redondinho" />
           <div class="photo-card-footer">
-            <strong>Redondinho</strong>
+            <strong>Redondinho Cheio</strong>
             <span class="arrow-pill">→</span>
           </div>
         </button>
@@ -1130,7 +1134,7 @@
       <p class="eyebrow">Alerta · Prova Real em 28 Dias</p>
       <h1 class="q-title">Por que <span>agachamento comum trava</span> o seu bumbum (e 8 min destravam)</h1>
 
-      <div class="coach-card">
+      <div class="coach-card" id="proofCardTap" style="cursor:pointer;">
         <div class="coach-top">
           <img src="img/coach-baptista.webp" alt="Coach Baptista" />
           <div>
@@ -1151,7 +1155,7 @@
         </p>
       </div>
 
-      <button class="cta-btn" type="button" id="continueProofBtn">
+      <button class="cta-btn" type="button" id="continueProofBtn" style="background:linear-gradient(135deg,#00d26a,#00a854);color:#042211;box-shadow:0 14px 30px -10px rgba(0,210,106,0.55);">
         <span>Quero destravar meu glúteo agora</span>
         <span>→</span>
       </button>
@@ -1382,13 +1386,14 @@
       }
 
       var continueProofBtn = document.getElementById('continueProofBtn');
-      if (continueProofBtn) {
-        continueProofBtn.addEventListener('click', function () {
-          if (isAdvancing) return;
-          isAdvancing = true;
-          showStep(5);
-        });
+      var proofCardTap = document.getElementById('proofCardTap');
+      function goStep5FromProof() {
+        if (isAdvancing) return;
+        isAdvancing = true;
+        showStep(5);
       }
+      if (continueProofBtn) continueProofBtn.addEventListener('click', goStep5FromProof);
+      if (proofCardTap) proofCardTap.addEventListener('click', goStep5FromProof);
 
       if (backBtn) {
         backBtn.addEventListener('click', function () {
