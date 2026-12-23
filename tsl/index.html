@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#14080f" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Diagnóstico Liberado · Protocolo Bumbum Africano 28 Dias</title>
+  <title>Diagnóstico: Amnésia Glútea · Protocolo 8 Minutos</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800;900&display=swap" rel="stylesheet" />
@@ -68,20 +68,40 @@
       line-height: 1.5;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
     }
 
     .topbar {
-      background: linear-gradient(90deg, #8f0b3a, #d81b60, #8f0b3a);
+      background: linear-gradient(90deg, #6e082c, #c2185b, #6e082c);
       color: #fff;
-      text-align: center;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-      padding: 9px 12px;
-      text-transform: uppercase;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 8px 14px;
       position: sticky;
       top: 0;
       z-index: 40;
+      border-bottom: 1px solid rgba(255,255,255,0.16);
+    }
+    .topbar-inner {
+      max-width: 440px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      text-align: center;
+    }
+    .batch-bar {
+      width: 100%;
+      height: 6px;
+      background: rgba(0,0,0,0.35);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .batch-fill {
+      width: 89%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--green));
+      border-radius: 999px;
     }
 
     .shell {
@@ -108,7 +128,6 @@
       width: fit-content;
       margin: 0 auto;
     }
-
     .diag-badge .dot {
       width: 8px;
       height: 8px;
@@ -119,60 +138,57 @@
 
     h1 {
       font-family: var(--font-display);
-      font-size: 26px;
-      line-height: 1.16;
+      font-size: 24px;
+      line-height: 1.18;
       font-weight: 900;
       text-align: center;
       letter-spacing: -0.02em;
     }
-
     h1 span { color: var(--pink); }
     h1 .gold { color: var(--gold); }
 
     .lead {
-      font-size: 15px;
+      font-size: 14.5px;
       color: var(--muted);
       text-align: center;
-      line-height: 1.5;
+      line-height: 1.52;
     }
     .lead strong { color: #fff; }
 
-    .hero-visual {
+    .ba-card {
       background: var(--card);
-      border: 1px solid rgba(255, 46, 122, 0.35);
+      border: 1px solid rgba(255, 46, 122, 0.38);
       border-radius: 18px;
       overflow: hidden;
       box-shadow: 0 18px 40px -18px rgba(255, 46, 122, 0.45);
     }
-
-    .hero-visual img {
+    .ba-card img {
       width: 100%;
       display: block;
       object-fit: cover;
     }
-
-    .hero-caption {
+    .ba-caption {
       display: grid;
       grid-template-columns: 1fr 1fr;
       background: #1a0b13;
       border-top: 1px solid var(--border);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       text-align: center;
     }
-    .hero-caption div { padding: 10px 8px; }
-    .hero-caption .bad { color: #ff8e8e; border-right: 1px solid var(--border); }
-    .hero-caption .good { color: #7dffb8; }
+    .ba-caption div { padding: 9px 6px; }
+    .ba-caption .bad { color: #ff8e8e; border-right: 1px solid var(--border); }
+    .ba-caption .good { color: #7dffb8; }
 
     .cta-btn {
       width: 100%;
       border: none;
       border-radius: 14px;
-      padding: 18px 16px;
+      padding: 17px 16px;
       background: linear-gradient(135deg, var(--green), var(--green-dark));
       color: #061c0f;
       font-family: var(--font-display);
-      font-size: 17px;
+      font-size: 16.5px;
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: 0.01em;
@@ -182,19 +198,16 @@
       flex-direction: column;
       align-items: center;
       gap: 3px;
+      text-decoration: none;
       transition: transform 0.12s ease;
     }
     .cta-btn:active { transform: scale(0.98); }
     .cta-btn small { font-size: 11px; font-weight: 700; opacity: 0.88; text-transform: none; }
 
-    .trust-strip {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 11.5px;
-      color: var(--muted);
-      text-align: center;
+    .cta-soft {
+      background: linear-gradient(135deg, var(--pink), var(--pink-2));
+      color: #fff;
+      box-shadow: 0 14px 30px -10px rgba(255, 46, 122, 0.55);
     }
 
     .card {
@@ -209,11 +222,12 @@
 
     .card-h2 {
       font-family: var(--font-display);
-      font-size: 20px;
-      line-height: 1.22;
+      font-size: 19.5px;
+      line-height: 1.24;
       font-weight: 800;
     }
     .card-h2 span { color: var(--pink); }
+    .card-h2 .gold { color: var(--gold); }
 
     .prose p { font-size: 14.5px; color: #eadde4; line-height: 1.58; }
     .prose p + p { margin-top: 10px; }
@@ -234,59 +248,108 @@
       display: block;
     }
 
-    .cmp-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+    .loop-wrap {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 200, 87, 0.4);
+      background: #0e050a;
+    }
+    .loop-wrap video {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      display: block;
+    }
+    .loop-bar {
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      text-align: center;
+      background: #1c0b14;
+    }
+
+    .anchor-box {
+      background: linear-gradient(135deg, rgba(255, 200, 87, 0.12), rgba(255, 46, 122, 0.10));
+      border: 1px solid rgba(255, 200, 87, 0.4);
+      border-radius: 16px;
+      padding: 15px 14px;
+      font-size: 14px;
+      color: #fff6e5;
+      line-height: 1.55;
+    }
+    .anchor-box strong { color: var(--gold); }
+
+    /* Real WhatsApp-style proof cards */
+    .wa-card {
+      background: #0b141a;
+      border: 1px solid #202c33;
+      border-radius: 16px;
+      overflow: hidden;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .wa-head {
+      background: #202c33;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
       gap: 10px;
     }
-    .cmp-col {
-      border-radius: 14px;
-      padding: 12px 10px;
-      font-size: 12.5px;
-      line-height: 1.45;
+    .wa-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      filter: blur(1.2px);
+      border: 1px solid rgba(255,255,255,0.25);
     }
-    .cmp-col.bad {
-      background: rgba(255, 77, 77, 0.09);
-      border: 1px solid rgba(255, 77, 77, 0.35);
+    .wa-name { font-size: 13.5px; font-weight: 700; color: #e9edef; }
+    .wa-status { font-size: 11px; color: #8696a0; }
+    .wa-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: #0b141a;
     }
-    .cmp-col.good {
-      background: rgba(0, 210, 106, 0.09);
-      border: 1px solid rgba(0, 210, 106, 0.4);
+    .wa-msg {
+      background: #202c33;
+      color: #e9edef;
+      padding: 9px 11px;
+      border-radius: 0 12px 12px 12px;
+      font-size: 13.5px;
+      line-height: 1.42;
+      max-width: 92%;
     }
-    .cmp-col h3 {
-      font-family: var(--font-display);
-      font-size: 13px;
-      font-weight: 800;
-      margin-bottom: 8px;
-      text-transform: uppercase;
+    .wa-msg.me {
+      align-self: flex-end;
+      background: #005c4b;
+      border-radius: 12px 0 12px 12px;
     }
+    .wa-photo {
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 6px;
+      display: block;
+    }
+    .wa-time {
+      font-size: 10.5px;
+      color: #8696a0;
+      text-align: right;
+      margin-top: 3px;
+    }
+    .wa-time .ticks { color: #53bdeb; }
+
+    .cmp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .cmp-col { border-radius: 14px; padding: 12px 10px; font-size: 12.5px; line-height: 1.45; }
+    .cmp-col.bad { background: rgba(255, 77, 77, 0.09); border: 1px solid rgba(255, 77, 77, 0.35); }
+    .cmp-col.good { background: rgba(0, 210, 106, 0.09); border: 1px solid rgba(0, 210, 106, 0.4); }
+    .cmp-col h3 { font-family: var(--font-display); font-size: 12.5px; font-weight: 800; margin-bottom: 8px; text-transform: uppercase; }
     .cmp-col.bad h3 { color: #ff8e8e; }
     .cmp-col.good h3 { color: #7dffb8; }
     .cmp-col ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
-
-    .proof-item {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 13px;
-    }
-    .proof-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-      font-size: 13px;
-    }
-    .proof-top strong { color: #fff; }
-    .proof-tag {
-      background: rgba(0, 210, 106, 0.16);
-      color: #7dffb8;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-    }
-    .proof-item p { font-size: 13.5px; color: #eadde4; }
 
     .offer-box {
       background: linear-gradient(180deg, #2b1121, #190913);
@@ -298,7 +361,6 @@
       gap: 14px;
       box-shadow: 0 20px 44px -18px rgba(255, 46, 122, 0.5);
     }
-
     .offer-tag {
       background: var(--pink);
       color: #fff;
@@ -332,14 +394,7 @@
       padding: 14px 12px;
     }
     .price-old { font-size: 13px; color: var(--muted); text-decoration: line-through; }
-    .price-now {
-      font-family: var(--font-display);
-      font-size: 40px;
-      font-weight: 900;
-      color: var(--green);
-      line-height: 1.05;
-      margin: 4px 0;
-    }
+    .price-now { font-family: var(--font-display); font-size: 40px; font-weight: 900; color: var(--green); line-height: 1.05; margin: 4px 0; }
     .price-sub { font-size: 12px; color: #f6e7ef; }
 
     .guarantee-box {
@@ -370,176 +425,228 @@
     .guarantee-box h3 { font-size: 14.5px; color: var(--gold); margin-bottom: 3px; }
     .guarantee-box p { font-size: 12.5px; color: #f2e5ec; }
 
-    .faq-item {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-    }
+    .faq-item { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
     .faq-q {
-      width: 100%;
-      background: none;
-      border: none;
-      color: #fff;
-      font-family: var(--font-body);
-      font-size: 14px;
-      font-weight: 700;
-      text-align: left;
-      padding: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
+      width: 100%; background: none; border: none; color: #fff; font-family: var(--font-body);
+      font-size: 14px; font-weight: 700; text-align: left; padding: 14px;
+      display: flex; justify-content: space-between; align-items: center; cursor: pointer;
     }
-    .faq-a {
-      display: none;
-      padding: 0 14px 14px;
-      font-size: 13.5px;
-      color: var(--muted);
-      line-height: 1.5;
-    }
+    .faq-a { display: none; padding: 0 14px 14px; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
     .faq-item.open .faq-a { display: block; }
 
     .sticky-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(20, 8, 15, 0.94);
-      backdrop-filter: blur(10px);
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(20, 8, 15, 0.94); backdrop-filter: blur(10px);
       border-top: 1px solid rgba(255, 46, 122, 0.35);
-      padding: 10px 14px;
-      z-index: 50;
-      display: flex;
-      justify-content: center;
+      padding: 10px 14px; z-index: 50; display: flex; justify-content: center;
     }
-    .sticky-bar .cta-btn {
-      max-width: 412px;
-      padding: 13px 16px;
-      font-size: 15px;
+    .sticky-bar .cta-btn { max-width: 412px; padding: 13px 16px; font-size: 14.5px; }
+
+    /* Backredirect Modal */
+    .back-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.84);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .back-modal.open { display: flex; }
+    .back-box {
+      width: 100%;
+      max-width: 400px;
+      background: #230e1b;
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      padding: 20px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 24px 50px rgba(0,0,0,0.75);
+    }
+    .back-close {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 12.5px;
+      text-decoration: underline;
+      cursor: pointer;
+      margin-top: 4px;
     }
   </style>
 </head>
 <body>
   <div class="topbar">
-    ⚠️ DIAGNÓSTICO CONCLUÍDO · VAGA RESERVADA POR <span id="timer">09:47</span>
+    <div class="topbar-inner">
+      <div>⚡ Condição do seu diagnóstico: restam <strong>7 vagas hoje</strong> com Mini-App + 3 bônus por R$ 37,90 (depois volta p/ R$ 97) · 89% preenchido</div>
+      <div class="batch-bar"><div class="batch-fill"></div></div>
+    </div>
   </div>
 
   <main class="shell">
     <div class="diag-badge">
       <span class="dot"></span>
-      <span>Perfil compatível com <strong id="goalText">Glúteo Empinado</strong> em 28 dias</span>
+      <span>Diagnóstico: <strong id="goalText">Glúteo Empinado</strong> · Grau 2 de Amnésia Glútea</span>
     </div>
 
     <h1>
-      Pare de engrossar a coxa e <span class="gold">acorde o seu glúteo máximo</span> em apenas <span>8 minutos por dia</span>
+      Se a sua coxa engrossa e o bumbum continua murcho, você tem <span class="gold">Amnésia Glútea</span> — e <span>8 minutos numa cadeira</span> resolvem o que 1 ano de agachamento não resolveu.
     </h1>
 
     <p class="lead">
-      Seu diagnóstico confirmou: o problema nunca foi falta de esforço — <strong>é que 90% das mulheres treinam com o glúteo adormecido</strong> enquanto a coxa e a lombar roubam todo o estímulo.
+      Não é falta de força de vontade nem genética ruim. <strong>Ficar sentada desliga o nervo do glúteo</strong> e obriga a coxa a trabalhar dobrado em qualquer treino comum.
     </p>
 
-    <div class="hero-visual">
-      <img src="img/before_after_glute.jpg" alt="Antes e Depois 28 Dias - Desafio Bumbum Africano" />
-      <div class="hero-caption">
-        <div class="bad">❌ DIA 1: Glúteo caído e sem projeção</div>
-        <div class="good">✅ DIA 28: Redondo, firme e empinado</div>
+    <div class="ba-card">
+      <img src="img/real_ba_2.jpg" alt="Antes e Depois real de 28 dias sem academia" />
+      <div class="ba-caption">
+        <div class="bad">❌ DIA 1: Glúteo "apagado" e sem projeção</div>
+        <div class="good">✅ DIA 28: Levantado, firme e arredondado</div>
       </div>
     </div>
 
-    <button class="cta-btn" type="button" onclick="goCheckout()">
-      <span>LIBERAR MEU ACESSO POR R$ 37,90 →</span>
-      <small>Pagamento único · Área VIP imediata no WhatsApp e E-mail</small>
-    </button>
-
-    <div class="trust-strip">
-      <span>🔒 Compra 100% Segura</span>
-      <span>⚡ Liberação na hora</span>
-      <span>🛡️ Garantia de 45 Dias</span>
-    </div>
+    <a class="cta-btn cta-soft" href="#oferta">
+      <span>VER MEU PLANO DE 28 DIAS ↓</span>
+      <small>Veja abaixo a prova real e como funciona em 8 min/dia</small>
+    </a>
 
     <section class="card prose">
-      <h2 class="card-h2">Por que agachar na academia está deixando <span>a coxa grossa e o bumbum murcho</span></h2>
+      <h2 class="card-h2">Por que a <span>Sequência Africana de 8 Minutos</span> acorda o glúteo na primeira semana</h2>
       <p>
-        Se você passa 1 hora suando, sente a frente da coxa queimar, o joelho reclamar e no espelho o bumbum continua baixo e sem contorno — <strong>você não está ativando o glúteo máximo</strong>.
+        Mulheres que trabalham o dia todo fora ou passam horas sentadas desenvolvem <strong>Amnésia Glútea</strong>: o cérebro simplesmente para de recrutar o glúteo máximo durante o movimento.
       </p>
       <p>
-        Passar horas sentada desliga o sinal neuromuscular do glúteo. Quando você faz agachamento comum ou pega peso sem reativar essas fibras antes, o corpo inteiro compensa na coxa e na lombar.
+        Essa sequência africana combina <strong>ativação angular em 3 planos + isometria curta</strong>, exatamente nos ângulos que o agachamento pesado na academia não alcança.
+      </p>
+      <p>
+        Em apenas 8 minutos na sala de casa, usando uma cadeira e um tapete, você religa a fibra certa — sem engrossar a frente da coxa e sem doer o joelho.
       </p>
       <div class="highlight-box">
-        <strong>A virada de chave:</strong> uma sequência africana de isolamento angular de <strong>8 minutos em casa</strong> (usando só uma cadeira e um tapete) que acorda as 3 porções do glúteo sem impacto no joelho.
+        <strong>Raio-X do erro:</strong> Veja abaixo a diferença entre o treino comum (que sobrecarrega a coxa) e a ativação africana direta no glúteo:
       </div>
-      <img class="anatomy-img" src="img/mechanism_anatomy.jpg" alt="Comparação anatômica: Treino comum vs Ativação Africana" />
+      <img class="anatomy-img" src="img/mechanism_anatomy.jpg" alt="Treino comum vs Ativação Africana" />
     </section>
 
     <section class="card">
-      <h2 class="card-h2">Treino Comum <span>vs.</span> Protocolo 8 Minutos</h2>
+      <h2 class="card-h2">Veja na prática como funciona <span class="gold">em casa</span></h2>
+      <div class="loop-wrap">
+        <video src="img/rotina_8min_loop.mp4" autoplay loop muted playsinline preload="metadata"></video>
+        <div class="loop-bar">▶ Rotina guiada de 8 min/dia · Sem aparelhos · Sem impacto</div>
+      </div>
+      <img class="anatomy-img" src="img/real_ponte.jpg" alt="Elevação pélvica guiada em casa" />
+      <div class="anchor-box">
+        Pare e faça a conta: na academia você gasta <strong>R$ 150/mês + 1 hora do seu dia</strong> todo mês pra ficar com a coxa pesada e o joelho doendo. Aqui são <strong>8 minutos antes do banho</strong>, usando a cadeira da cozinha, por <strong>R$ 37,90 uma única vez</strong> (menos de <strong>R$ 1,35 por dia</strong> do desafio).
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-h2">Resultados reais <span>no espelho e no jeans</span></h2>
+      <div class="ba-card">
+        <img src="img/real_ba_1.jpg" alt="Antes e depois real firmeza e contorno em 28 dias" />
+        <div class="ba-caption">
+          <div class="bad">Antes: Flacidez e queda inferior</div>
+          <div class="good">Depois: Contorno firme e empinado</div>
+        </div>
+      </div>
+
+      <div class="wa-card">
+        <div class="wa-head">
+          <img class="wa-avatar" src="img/real_espelho_1.jpg" alt="Camila" />
+          <div>
+            <div class="wa-name">Camila R. · Aluna Turma 04</div>
+            <div class="wa-status">online hoje</div>
+          </div>
+        </div>
+        <div class="wa-body">
+          <div class="wa-msg">
+            <img class="wa-photo" src="img/real_espelho_1.jpg" alt="Resultado na legging" />
+            amiga olha isso kkk tô chocada, minha calça 40 que ficava sobrando pano atrás ficou certinha na semana 2!! 😭🍑
+            <div class="wa-time">19:42 <span class="ticks">✓✓</span></div>
+          </div>
+          <div class="wa-msg me">
+            Que evolução absurdamente rápida Camila! E o joelho?
+            <div class="wa-time">19:44 <span class="ticks">✓✓</span></div>
+          </div>
+          <div class="wa-msg">
+            zero dor, faço 8 minutinhos antes do banho todo dia
+            <div class="wa-time">19:45 <span class="ticks">✓✓</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wa-card">
+        <div class="wa-head">
+          <img class="wa-avatar" src="img/real_espelho_2.jpg" alt="Patrícia" />
+          <div>
+            <div class="wa-name">Patrícia M. · 41 anos</div>
+            <div class="wa-status">visto por último hoje</div>
+          </div>
+        </div>
+        <div class="wa-body">
+          <div class="wa-msg">
+            <img class="wa-photo" src="img/real_espelho_2.jpg" alt="Foto espelho resultado" />
+            1 ano pagando academia à toa e em 21 dias na cadeira da cozinha meu marido já notou a diferença no espelho 🙌🔥
+            <div class="wa-time">14:18 <span class="ticks">✓✓</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-h2">Academia Comum <span>vs.</span> Mini-App 8 Minutos</h2>
       <div class="cmp-grid">
         <div class="cmp-col bad">
           <h3>❌ Academia Comum</h3>
           <ul>
-            <li>• 60 min perdidos por dia</li>
+            <li>• R$ 150/mês + 1h/dia</li>
             <li>• Engrossa a coxa primeiro</li>
-            <li>• Dói o joelho e a lombar</li>
-            <li>• Meses sem ver diferença na calça jeans</li>
+            <li>• Dói o joelho e lombar</li>
+            <li>• Sem saber qual músculo ativa</li>
           </ul>
         </div>
         <div class="cmp-col good">
-          <h3>✅ Bumbum Africano</h3>
+          <h3>✅ Mini-App 28 Dias</h3>
           <ul>
-            <li>• Só 8 minutos na sala de casa</li>
-            <li>• Isolamento direto no glúteo</li>
+            <li>• R$ 37,90 uma única vez</li>
+            <li>• Isola direto o glúteo</li>
             <li>• Zero aparelhos e zero impacto</li>
-            <li>• Firmeza visível já nos primeiros 7–14 dias</li>
+            <li>• Timer de 8 min + checklist diário</li>
           </ul>
         </div>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2 class="card-h2">O que alunas reais sentiram <span>nas primeiras semanas</span></h2>
-      <div class="proof-item">
-        <div class="proof-top"><strong>Camila R. · 34 anos</strong><span class="proof-tag">Dia 14</span></div>
-        <p>"Eu fazia academia há 1 ano e só crescia coxa. Na segunda semana dos 8 minutos já senti o bumbum mais alto no jeans e parou a dor no joelho."</p>
-      </div>
-      <div class="proof-item">
-        <div class="proof-top"><strong>Patrícia M. · 41 anos</strong><span class="proof-tag">Dia 28</span></div>
-        <p>"Faço antes do banho às 7h da manhã só com a cadeira da cozinha. Meu marido notou na terceira semana — a parte de baixo deu uma levantada absurda."</p>
-      </div>
-      <div class="proof-item">
-        <div class="proof-top"><strong>Juliana S. · 29 anos</strong><span class="proof-tag">Dia 21</span></div>
-        <p>"Achei que 8 minutos não ia fazer nada, mas queima exatamente onde tem que queimar. E o guia Zero Celulite fez muita diferença na pele."</p>
       </div>
     </section>
 
     <section class="offer-box" id="oferta">
-      <div class="offer-tag">🔥 CONDIÇÃO ÚNICA DO SEU DIAGNÓSTICO</div>
-      <h2 class="card-h2" style="text-align:center;">Tudo o que você recebe <span>ainda hoje</span></h2>
-      <img class="anatomy-img" src="img/protocol_mockup.jpg" alt="Área VIP Desafio Bumbum Africano e Bônus" />
+      <div class="offer-tag">📱 ACESSO IMEDIATO NO CELULAR</div>
+      <h2 class="card-h2" style="text-align:center;">Mini-App <span>Desafio Bumbum Africano</span> 28 Dias</h2>
+      <img class="anatomy-img" src="img/protocol_mockup.jpg" alt="Mini-App Desafio Bumbum Africano e 3 Bônus" />
 
       <ul class="stack-list">
-        <li><div><strong>Desafio Bumbum Africano 28 Dias</strong><br><small style="color:var(--muted);">Aulas guiadas passo a passo de 8 min/dia em vídeo</small></div><span>R$ 197,00</span></li>
+        <li><div><strong>Mini-App Desafio 28 Dias no Celular</strong><br><small style="color:var(--muted);">Timer de 8 min integrado + checklist Dia 1 → Dia 28 + aulas em vídeo</small></div><span>R$ 197,00</span></li>
         <li class="free"><div><strong>BÔNUS 1: Protocolo Zero Celulite 30 Dias</strong><br><small style="color:var(--muted);">Rotina rápida para pele lisa e firme</small></div><span>GRÁTIS</span></li>
-        <li class="free"><div><strong>BÔNUS 2: Guia Alimentação Firme</strong><br><small style="color:var(--muted);">Sem dieta maluca, foco em colágeno e tônus</small></div><span>GRÁTIS</span></li>
-        <li class="free"><div><strong>BÔNUS 3: Acesso à Área VIP</strong><br><small style="color:var(--muted);">Login imediato no celular + atualizações</small></div><span>GRÁTIS</span></li>
+        <li class="free"><div><strong>BÔNUS 2: Guia Alimentação Firme</strong><br><small style="color:var(--muted);">Foco em colágeno e tônus sem dieta restritiva</small></div><span>GRÁTIS</span></li>
+        <li class="free"><div><strong>BÔNUS 3: Treino Express 8 Min</strong><br><small style="color:var(--muted);">Sequência turbo para dias corridos e viagens</small></div><span>GRÁTIS</span></li>
       </ul>
 
       <div class="price-box">
         <div class="price-old">De R$ 491,00 por apenas</div>
         <div class="price-now">R$ 37,90</div>
-        <div class="price-sub">PAGAMENTO ÚNICO · PIX OU CARTÃO · SEM MENSALIDADE</div>
+        <div class="price-sub">PAGAMENTO ÚNICO · PIX OU CARTÃO · MENOS DE R$ 1,35/DIA</div>
       </div>
 
       <button class="cta-btn" type="button" onclick="goCheckout()">
-        <span>QUERO EMPINAR MEU BUMBUM POR R$ 37,90 →</span>
-        <small>Acesso enviado na hora no WhatsApp e no E-mail</small>
+        <span>LIBERAR MINI-APP POR R$ 37,90 →</span>
+        <small>Login e senha enviados na hora no WhatsApp e E-mail</small>
       </button>
 
       <div class="guarantee-box">
         <div class="guarantee-seal">45 DIAS<br>RISCO<br>ZERO</div>
         <div>
           <h3>Garantia Blindada de 45 Dias</h3>
-          <p>Teste o protocolo por 45 dias inteiros. Se não sentir firmeza e contorno no espelho, devolvemos 100% dos seus R$ 37,90 com um clique.</p>
+          <p>Use o Mini-App por 45 dias. Se não sentir firmeza e contorno no espelho, devolvemos 100% dos seus R$ 37,90 sem perguntas.</p>
         </div>
       </div>
     </section>
@@ -547,38 +654,51 @@
     <section class="card">
       <h2 class="card-h2">Dúvidas rápidas</h2>
       <div class="faq-item">
-        <button class="faq-q" type="button">Como recebo as aulas depois de pagar? <span>+</span></button>
-        <div class="faq-a">Assim que o pagamento confirma (no PIX cai em segundos), você recebe o link da Área VIP, seu login e senha direto no WhatsApp e no seu e-mail.</div>
+        <button class="faq-q" type="button">Como acesso o Mini-App depois de pagar? <span>+</span></button>
+        <div class="faq-a">Assim que o pagamento confirma (no PIX cai em segundos), você recebe o link do Mini-App, seu e-mail e senha direto no WhatsApp e no e-mail. Dá pra salvar na tela inicial do celular como aplicativo.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" type="button">Preciso de academia ou algum aparelho? <span>+</span></button>
-        <div class="faq-a">Não. Todas as aulas são feitas em casa usando apenas uma cadeira firme e um tapete ou colchonete.</div>
+        <button class="faq-q" type="button">Preciso de academia ou aparelho? <span>+</span></button>
+        <div class="faq-a">Não. Tudo é feito em casa usando apenas uma cadeira firme e um tapete.</div>
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button">Tenho dor no joelho, posso fazer? <span>+</span></button>
-        <div class="faq-a">Sim! O método substitui agachamentos pesados por alavancas e contrações isométricas com foco direto no glúteo, poupando o joelho.</div>
+        <div class="faq-a">Sim! O protocolo substitui agachamentos pesados por alavancas e isometrias angulares que poupam o joelho.</div>
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button">Tem mensalidade? <span>+</span></button>
-        <div class="faq-a">Não! É pagamento único de R$ 37,90, sem cobranças recorrentes.</div>
+        <div class="faq-a">Não! Pagamento único de R$ 37,90.</div>
       </div>
     </section>
-
-    <button class="cta-btn" type="button" onclick="goCheckout()">
-      <span>GARANTIR ACESSO IMEDIATO · R$ 37,90 →</span>
-      <small>Últimas vagas com os 3 bônus liberados</small>
-    </button>
   </main>
 
   <div class="sticky-bar">
-    <button class="cta-btn" type="button" onclick="goCheckout()">
-      <span>LIBERAR ACESSO POR R$ 37,90 →</span>
-    </button>
+    <a class="cta-btn" href="#oferta" id="stickyCta">
+      <span>QUERO O MINI-APP POR R$ 37,90 →</span>
+    </a>
+  </div>
+
+  <!-- Backredirect Modal -->
+  <div class="back-modal" id="backModal">
+    <div class="back-box">
+      <div class="offer-tag">⏳ ESPERA! NÃO FECHA AINDA</div>
+      <h2 class="card-h2" style="text-align:center;">Você vai perder a vaga do seu diagnóstico por <span>menos de R$ 1,35/dia</span>?</h2>
+      <p style="font-size:13.5px;color:#eadde4;">
+        Restam só <strong>7 vagas hoje</strong> com o Mini-App Desafio 28 Dias + os 3 bônus liberados e <strong>45 dias de garantia risco zero</strong>.
+      </p>
+      <button class="cta-btn" type="button" onclick="goCheckout()">
+        <span>GARANTIR MINHA VAGA POR R$ 37,90 →</span>
+        <small>Acesso imediato no WhatsApp + E-mail</small>
+      </button>
+      <button class="back-close" type="button" id="closeBackModal">Não obrigada, prefiro continuar pagando academia</button>
+    </div>
   </div>
 
   <script>
     (function () {
       var CHECKOUT_URL = 'https://pay.kirvano.com/f75d7630-9a61-457e-b6cd-ca617df87fec';
+      var BACKREDIRECT_URL = CHECKOUT_URL; // Troque aqui se criar um link Kirvano exclusivo de R$ 24,90/27,90
+
       var params = new URLSearchParams(window.location.search || '');
       var goal = params.get('goal');
       if (goal) {
@@ -587,19 +707,22 @@
       }
 
       try {
-        if (window.ttq) ttq.track('ViewContent', { content_name: 'tsl_diagnostico_bumbum' });
-        if (window.fbq) fbq('track', 'ViewContent', { content_name: 'tsl_diagnostico_bumbum' });
+        if (window.ttq) ttq.track('ViewContent', { content_name: 'tsl_amnesia_glutea' });
+        if (window.fbq) fbq('track', 'ViewContent', { content_name: 'tsl_amnesia_glutea' });
       } catch (e) {}
 
-      // Urgency countdown
-      var secs = 587;
-      var timerEl = document.getElementById('timer');
-      setInterval(function () {
-        if (secs > 0) secs--;
-        var m = Math.floor(secs / 60);
-        var s = secs % 60;
-        if (timerEl) timerEl.textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
-      }, 1000);
+      // Sticky bar: goes to #oferta while above offer, or direct checkout once offer is reached
+      var stickyCta = document.getElementById('stickyCta');
+      var offerEl = document.getElementById('oferta');
+      if (stickyCta && offerEl) {
+        stickyCta.addEventListener('click', function (ev) {
+          var rect = offerEl.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.85) {
+            ev.preventDefault();
+            window.goCheckout();
+          }
+        });
+      }
 
       // FAQ accordion
       var qs = Array.prototype.slice.call(document.querySelectorAll('.faq-q'));
@@ -611,7 +734,30 @@
         })(qs[i]);
       }
 
-      window.goCheckout = function () {
+      // Backredirect via History API + exit intent
+      var backShown = false;
+      var modal = document.getElementById('backModal');
+      var closeBtn = document.getElementById('closeBackModal');
+      function showBackModal() {
+        if (backShown || !modal) return;
+        backShown = true;
+        modal.classList.add('open');
+      }
+      if (closeBtn && modal) {
+        closeBtn.addEventListener('click', function () { modal.classList.remove('open'); });
+      }
+      try {
+        history.pushState({ tsl: 1 }, '', window.location.href);
+        window.addEventListener('popstate', function () {
+          showBackModal();
+        });
+      } catch (e) {}
+      document.addEventListener('mouseleave', function (e) {
+        if (e.clientY <= 4) showBackModal();
+      });
+
+      window.goCheckout = function (customUrl) {
+        var base = customUrl || CHECKOUT_URL;
         try {
           if (window.ttq) {
             ttq.track('InitiateCheckout', {
@@ -629,8 +775,8 @@
           }
         } catch (e) {}
         var qsStr = window.location.search || '';
-        var sep = CHECKOUT_URL.indexOf('?') === -1 ? '?' : '&';
-        var dest = qsStr ? (CHECKOUT_URL + sep + qsStr.replace(/^\?/, '')) : CHECKOUT_URL;
+        var sep = base.indexOf('?') === -1 ? '?' : '&';
+        var dest = qsStr ? (base + sep + qsStr.replace(/^\?/, '')) : base;
         setTimeout(function () { window.location.href = dest; }, 160);
       };
     })();
