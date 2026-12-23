@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#14080f" />
+  <meta name="theme-color" content="#ffffff" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta name="robots" content="noindex, nofollow" />
@@ -46,18 +46,20 @@
 
   <style>
     :root {
-      --bg: #14080f;
-      --card: #21101a;
-      --card-2: #2b1422;
-      --fg: #fff8fb;
-      --muted: #cbb7c2;
-      --pink: #ff2e7a;
-      --pink-2: #d81b60;
+      --bg: #faf7f9;
+      --surface: #ffffff;
+      --surface-soft: #f5edf2;
+      --ink: #1a0e15;
+      --body: #473640;
+      --muted: #705c67;
+      --pink: #f815a7;
+      --pink-soft: #fde8f5;
       --green: #00d26a;
       --green-dark: #00a854;
-      --gold: #ffc857;
-      --red: #ff4d4d;
-      --border: rgba(255, 255, 255, 0.10);
+      --gold: #f59e0b;
+      --border: #eadde5;
+      --dark-bg: #160912;
+      --dark-card: #22101c;
       --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
       --font-body: "Inter", system-ui, sans-serif;
     }
@@ -65,16 +67,16 @@
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body {
       background: var(--bg);
-      color: var(--fg);
+      color: var(--ink);
       font-family: var(--font-body);
-      line-height: 1.5;
+      line-height: 1.55;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
       scroll-behavior: smooth;
     }
 
     .topbar {
-      background: linear-gradient(90deg, #6e082c, #c2185b, #6e082c);
+      background: var(--ink);
       color: #fff;
       font-size: 11.5px;
       font-weight: 700;
@@ -82,7 +84,6 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      border-bottom: 1px solid rgba(255,255,255,0.16);
     }
     .topbar-inner {
       max-width: 440px;
@@ -92,17 +93,18 @@
       gap: 5px;
       text-align: center;
     }
+    .topbar strong { color: #ffd166; }
     .batch-bar {
       width: 100%;
-      height: 6px;
-      background: rgba(0,0,0,0.35);
+      height: 5px;
+      background: rgba(255,255,255,0.16);
       border-radius: 999px;
       overflow: hidden;
     }
     .batch-fill {
       width: 89%;
       height: 100%;
-      background: linear-gradient(90deg, var(--gold), var(--green));
+      background: linear-gradient(90deg, #ffd166, var(--green));
       border-radius: 999px;
     }
 
@@ -110,270 +112,351 @@
       width: 100%;
       max-width: 440px;
       margin: 0 auto;
-      padding: 18px 16px 88px;
+      padding: 16px 16px 96px;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 22px;
     }
 
-    .diag-badge {
-      display: inline-flex;
+    /* Compact Gamified Diagnostic Card */
+    .diag-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      box-shadow: 0 6px 20px -12px rgba(26, 14, 21, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .diag-top {
+      display: flex;
+      justify-content: space-between;
       align-items: center;
       gap: 8px;
-      background: rgba(0, 210, 106, 0.14);
-      border: 1px solid rgba(0, 210, 106, 0.45);
-      color: #7dffb8;
       font-size: 12px;
       font-weight: 700;
-      padding: 7px 12px;
-      border-radius: 999px;
-      width: fit-content;
-      margin: 0 auto;
     }
-    .diag-badge .dot {
+    .diag-goal {
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .diag-goal .dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
       background: var(--green);
-      box-shadow: 0 0 8px var(--green);
+      flex-shrink: 0;
+    }
+    .diag-score {
+      background: #e8fbf1;
+      color: #04783e;
+      border: 1px solid #a7f3cb;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .diag-track {
+      width: 100%;
+      height: 7px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .diag-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--pink), var(--green));
+      border-radius: 999px;
+      transition: width 900ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .diag-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+    .diag-step {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 4px;
+      font-size: 10.5px;
+      line-height: 1.25;
+      color: var(--body);
+    }
+    .diag-step b {
+      display: block;
+      font-size: 11px;
+      color: var(--pink);
+      margin-bottom: 1px;
     }
 
     h1 {
       font-family: var(--font-display);
-      font-size: 24px;
+      font-size: 22px;
       line-height: 1.18;
       font-weight: 900;
       text-align: center;
       letter-spacing: -0.02em;
+      color: var(--ink);
     }
     h1 span { color: var(--pink); }
-    h1 .gold { color: var(--gold); }
 
-    .lead {
-      font-size: 14.5px;
-      color: var(--muted);
+    .subhead {
+      font-size: 14px;
+      color: var(--body);
       text-align: center;
-      line-height: 1.52;
+      margin-top: -10px;
     }
-    .lead strong { color: #fff; }
 
-    .ba-card {
-      background: var(--card);
-      border: 1px solid rgba(255, 46, 122, 0.38);
+    /* Optional 9:16 Mini-VSL Player */
+    .vsl-card {
+      background: #12080f;
       border-radius: 18px;
       overflow: hidden;
-      box-shadow: 0 18px 40px -18px rgba(255, 46, 122, 0.45);
+      border: 1px solid rgba(248, 21, 167, 0.35);
+      box-shadow: 0 18px 36px -18px rgba(26, 14, 21, 0.4);
     }
-    .ba-card img {
+    .vsl-frame {
+      position: relative;
       width: 100%;
-      display: block;
-      object-fit: cover;
+      aspect-ratio: 9 / 16;
+      max-height: 490px;
+      background: #0d050a;
+      overflow: hidden;
     }
+    .vsl-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .vsl-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(18, 8, 15, 0.46);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      padding: 16px;
+      transition: opacity 180ms ease-out;
+    }
+    .vsl-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .vsl-play-pill {
+      background: var(--pink);
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 900;
+      padding: 14px 20px;
+      border-radius: 999px;
+      box-shadow: 0 12px 28px -8px rgba(248, 21, 167, 0.75);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-transform: uppercase;
+      transition: transform 150ms ease-out;
+    }
+    .vsl-overlay:active .vsl-play-pill { transform: scale(0.96); }
+    .vsl-caption-bar {
+      background: #1b0c16;
+      color: #f6e7f0;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      padding: 9px 12px;
+    }
+
+    .cta-btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 16px 16px;
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      color: #042211;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      box-shadow: 0 12px 26px -10px rgba(0, 210, 106, 0.55);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      text-decoration: none;
+      transition: transform 140ms ease-out;
+    }
+    .cta-btn:active { transform: scale(0.97); }
+    .cta-btn small { font-size: 11px; font-weight: 700; opacity: 0.85; text-transform: none; }
+
+    .cta-soft {
+      background: var(--pink);
+      color: #fff;
+      box-shadow: 0 12px 26px -10px rgba(248, 21, 167, 0.45);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 6px 20px -14px rgba(26, 14, 21, 0.10);
+    }
+    .card-h2 {
+      font-family: var(--font-display);
+      font-size: 19px;
+      line-height: 1.24;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .card-h2 span { color: var(--pink); }
+
+    .prose p { font-size: 14.5px; color: var(--body); line-height: 1.6; }
+    .prose strong { color: var(--ink); }
+    .highlight-box {
+      background: var(--pink-soft);
+      border-left: 3px solid var(--pink);
+      padding: 12px 14px;
+      border-radius: 0 12px 12px 0;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+
+    .media-img {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    .ba-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .ba-card img { width: 100%; display: block; object-fit: cover; }
     .ba-caption {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      background: #1a0b13;
+      background: var(--surface-soft);
       border-top: 1px solid var(--border);
       font-size: 11.5px;
       font-weight: 700;
       text-align: center;
     }
     .ba-caption div { padding: 9px 6px; }
-    .ba-caption .bad { color: #ff8e8e; border-right: 1px solid var(--border); }
-    .ba-caption .good { color: #7dffb8; }
-
-    .cta-btn {
-      width: 100%;
-      border: none;
-      border-radius: 14px;
-      padding: 17px 16px;
-      background: linear-gradient(135deg, var(--green), var(--green-dark));
-      color: #061c0f;
-      font-family: var(--font-display);
-      font-size: 16.5px;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.01em;
-      cursor: pointer;
-      box-shadow: 0 14px 30px -10px rgba(0, 210, 106, 0.6);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      text-decoration: none;
-      transition: transform 0.12s ease;
-    }
-    .cta-btn:active { transform: scale(0.98); }
-    .cta-btn small { font-size: 11px; font-weight: 700; opacity: 0.88; text-transform: none; }
-
-    .cta-soft {
-      background: linear-gradient(135deg, var(--pink), var(--pink-2));
-      color: #fff;
-      box-shadow: 0 14px 30px -10px rgba(255, 46, 122, 0.55);
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .card-h2 {
-      font-family: var(--font-display);
-      font-size: 19.5px;
-      line-height: 1.24;
-      font-weight: 800;
-    }
-    .card-h2 span { color: var(--pink); }
-    .card-h2 .gold { color: var(--gold); }
-
-    .prose p { font-size: 14.5px; color: #eadde4; line-height: 1.58; }
-    .prose p + p { margin-top: 10px; }
-    .prose strong { color: #fff; }
-    .highlight-box {
-      background: rgba(255, 46, 122, 0.11);
-      border-left: 3px solid var(--pink);
-      padding: 12px 14px;
-      border-radius: 0 12px 12px 0;
-      font-size: 14px;
-      color: #ffe8f1;
-    }
-
-    .anatomy-img {
-      width: 100%;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      display: block;
-    }
-
-    .loop-wrap {
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 200, 87, 0.4);
-      background: #0e050a;
-    }
-    .loop-wrap video {
-      width: 100%;
-      max-height: 360px;
-      object-fit: cover;
-      display: block;
-    }
-    .loop-bar {
-      padding: 9px 12px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--gold);
-      text-align: center;
-      background: #1c0b14;
-    }
+    .ba-caption .bad { color: #b91c1c; border-right: 1px solid var(--border); }
+    .ba-caption .good { color: #04783e; }
 
     .anchor-box {
-      background: linear-gradient(135deg, rgba(255, 200, 87, 0.12), rgba(255, 46, 122, 0.10));
-      border: 1px solid rgba(255, 200, 87, 0.4);
-      border-radius: 16px;
-      padding: 15px 14px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 14px;
+      padding: 14px;
       font-size: 14px;
-      color: #fff6e5;
+      color: #451a03;
       line-height: 1.55;
     }
-    .anchor-box strong { color: var(--gold); }
 
-    /* Real WhatsApp-style proof cards */
+    /* WhatsApp-style Proof Cards */
     .wa-card {
-      background: #0b141a;
-      border: 1px solid #202c33;
+      background: #efeae2;
+      border: 1px solid #dcd5ca;
       border-radius: 16px;
       overflow: hidden;
       font-family: system-ui, -apple-system, sans-serif;
     }
     .wa-head {
-      background: #202c33;
+      background: #075e54;
       padding: 10px 12px;
       display: flex;
       align-items: center;
       gap: 10px;
     }
     .wa-avatar {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 14px;
+      font-size: 13.5px;
       color: #fff;
-      border: 1px solid rgba(255,255,255,0.22);
       flex-shrink: 0;
     }
-    .wa-avatar.c1 { background: linear-gradient(135deg, #e91e63, #880e4f); }
-    .wa-avatar.c2 { background: linear-gradient(135deg, #7c4dff, #311b92); }
-    .wa-name { font-size: 13.5px; font-weight: 700; color: #e9edef; }
-    .wa-status { font-size: 11px; color: #8696a0; }
-    .wa-body {
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      background: #0b141a;
-    }
+    .wa-avatar.c1 { background: linear-gradient(135deg, #f815a7, #9d0b68); }
+    .wa-avatar.c2 { background: linear-gradient(135deg, #7c3aed, #4c1d95); }
+    .wa-name { font-size: 13px; font-weight: 700; color: #fff; }
+    .wa-status { font-size: 11px; color: #d1fae5; }
+    .wa-body { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
     .wa-msg {
-      background: #202c33;
-      color: #e9edef;
+      background: #ffffff;
+      color: #111b21;
       padding: 9px 11px;
       border-radius: 0 12px 12px 12px;
       font-size: 13.5px;
       line-height: 1.42;
       max-width: 92%;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
     }
     .wa-msg.me {
       align-self: flex-end;
-      background: #005c4b;
+      background: #d9fdd3;
       border-radius: 12px 0 12px 12px;
     }
     .wa-photo {
       width: 100%;
-      max-height: 280px;
+      max-height: 270px;
       object-fit: cover;
       border-radius: 10px;
       margin-bottom: 6px;
       display: block;
     }
-    .wa-time {
-      font-size: 10.5px;
-      color: #8696a0;
-      text-align: right;
-      margin-top: 3px;
-    }
-    .wa-time .ticks { color: #53bdeb; }
+    .wa-time { font-size: 10.5px; color: #667781; text-align: right; margin-top: 3px; }
+    .wa-time .ticks { color: #34b7f1; }
 
     .cmp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .cmp-col { border-radius: 14px; padding: 12px 10px; font-size: 12.5px; line-height: 1.45; }
-    .cmp-col.bad { background: rgba(255, 77, 77, 0.09); border: 1px solid rgba(255, 77, 77, 0.35); }
-    .cmp-col.good { background: rgba(0, 210, 106, 0.09); border: 1px solid rgba(0, 210, 106, 0.4); }
-    .cmp-col h3 { font-family: var(--font-display); font-size: 12.5px; font-weight: 800; margin-bottom: 8px; text-transform: uppercase; }
-    .cmp-col.bad h3 { color: #ff8e8e; }
-    .cmp-col.good h3 { color: #7dffb8; }
+    .cmp-col.bad { background: #fef2f2; border: 1px solid #fecaca; color: #7f1d1d; }
+    .cmp-col.good { background: #ecfdf5; border: 1px solid #a7f3d0; color: #064e3b; }
+    .cmp-col h3 { font-family: var(--font-display); font-size: 12px; font-weight: 800; margin-bottom: 8px; text-transform: uppercase; }
     .cmp-col ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
 
+    /* Dark High-Contrast Offer Card (#oferta) */
     .offer-box {
-      background: linear-gradient(180deg, #2b1121, #190913);
+      background: linear-gradient(180deg, var(--dark-card), var(--dark-bg));
+      color: #fff8fb;
       border: 2px solid var(--pink);
       border-radius: 20px;
-      padding: 20px 16px;
+      padding: 22px 16px;
       display: flex;
       flex-direction: column;
       gap: 14px;
-      box-shadow: 0 20px 44px -18px rgba(255, 46, 122, 0.5);
+      box-shadow: 0 22px 46px -18px rgba(248, 21, 167, 0.45);
     }
+    .offer-box .card-h2 { color: #fff; }
     .offer-tag {
       background: var(--pink);
       color: #fff;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -382,7 +465,6 @@
       width: fit-content;
       margin: 0 auto;
     }
-
     .stack-list { list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 13.5px; }
     .stack-list li {
       display: flex;
@@ -390,40 +472,41 @@
       align-items: flex-start;
       gap: 8px;
       padding-bottom: 8px;
-      border-bottom: 1px dashed rgba(255, 255, 255, 0.12);
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.14);
     }
-    .stack-list li span:last-child { color: var(--muted); text-decoration: line-through; white-space: nowrap; font-size: 12.5px; }
+    .stack-list li small { color: #cbb7c2; }
+    .stack-list li span:last-child { color: #cbb7c2; text-decoration: line-through; white-space: nowrap; font-size: 12.5px; }
     .stack-list li.free span:last-child { color: var(--green); text-decoration: none; font-weight: 800; }
 
     .price-box {
       text-align: center;
-      background: rgba(0, 0, 0, 0.28);
+      background: rgba(0, 0, 0, 0.32);
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 14px;
       padding: 14px 12px;
     }
-    .price-old { font-size: 13px; color: var(--muted); text-decoration: line-through; }
+    .price-old { font-size: 13px; color: #cbb7c2; text-decoration: line-through; }
     .price-now { font-family: var(--font-display); font-size: 40px; font-weight: 900; color: var(--green); line-height: 1.05; margin: 4px 0; }
     .price-sub { font-size: 12px; color: #f6e7ef; }
 
     .guarantee-box {
-      background: rgba(255, 200, 87, 0.08);
+      background: rgba(255, 200, 87, 0.10);
       border: 1px solid rgba(255, 200, 87, 0.35);
-      border-radius: 16px;
-      padding: 14px;
+      border-radius: 14px;
+      padding: 13px;
       display: flex;
       gap: 12px;
       align-items: center;
     }
     .guarantee-seal {
-      min-width: 58px;
-      height: 58px;
+      min-width: 54px;
+      height: 54px;
       border-radius: 50%;
       background: linear-gradient(135deg, #ffd166, #d48c00);
       color: #1f1200;
       font-family: var(--font-display);
       font-weight: 900;
-      font-size: 12px;
+      font-size: 11px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -431,32 +514,32 @@
       text-align: center;
       line-height: 1.05;
     }
-    .guarantee-box h3 { font-size: 14.5px; color: var(--gold); margin-bottom: 3px; }
-    .guarantee-box p { font-size: 12.5px; color: #f2e5ec; }
+    .guarantee-box h3 { font-size: 14px; color: #ffd166; margin-bottom: 2px; }
+    .guarantee-box p { font-size: 12px; color: #f2e5ec; }
 
-    .faq-item { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
     .faq-q {
-      width: 100%; background: none; border: none; color: #fff; font-family: var(--font-body);
+      width: 100%; background: none; border: none; color: var(--ink); font-family: var(--font-body);
       font-size: 14px; font-weight: 700; text-align: left; padding: 14px;
       display: flex; justify-content: space-between; align-items: center; cursor: pointer;
     }
-    .faq-a { display: none; padding: 0 14px 14px; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+    .faq-a { display: none; padding: 0 14px 14px; font-size: 13.5px; color: var(--body); line-height: 1.5; }
     .faq-item.open .faq-a { display: block; }
 
     .sticky-bar {
       position: fixed; bottom: 0; left: 0; right: 0;
-      background: rgba(20, 8, 15, 0.94); backdrop-filter: blur(10px);
-      border-top: 1px solid rgba(255, 46, 122, 0.35);
+      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
       padding: 10px 14px; z-index: 50; display: flex; justify-content: center;
     }
     .sticky-bar .cta-btn { max-width: 412px; padding: 13px 16px; font-size: 14.5px; }
 
-    /* Backredirect Modal */
+    /* Exit-Intent Modal */
     .back-modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.84);
+      background: rgba(16, 7, 12, 0.82);
       z-index: 100;
       align-items: center;
       justify-content: center;
@@ -465,25 +548,25 @@
     .back-modal.open { display: flex; }
     .back-box {
       width: 100%;
-      max-width: 400px;
-      background: #230e1b;
-      border: 2px solid var(--gold);
+      max-width: 396px;
+      background: #210e19;
+      color: #fff;
+      border: 2px solid #ffd166;
       border-radius: 20px;
       padding: 20px 16px;
       text-align: center;
       display: flex;
       flex-direction: column;
       gap: 12px;
-      box-shadow: 0 24px 50px rgba(0,0,0,0.75);
+      box-shadow: 0 24px 50px rgba(0,0,0,0.65);
     }
     .back-close {
       background: none;
       border: none;
-      color: var(--muted);
+      color: #cbb7c2;
       font-size: 12.5px;
       text-decoration: underline;
       cursor: pointer;
-      margin-top: 4px;
     }
   </style>
 </head>
@@ -496,68 +579,74 @@
   </div>
 
   <main class="shell">
-    <div class="diag-badge">
-      <span class="dot"></span>
-      <span>Diagnóstico: <strong id="goalText">Glúteo Empinado</strong> · Grau 2 de Amnésia Glútea</span>
-    </div>
+    <!-- Gamified Diagnostic Card -->
+    <section class="diag-card" aria-label="Diagnóstico personalizado">
+      <div class="diag-top">
+        <div class="diag-goal"><span class="dot"></span> Objetivo: <strong id="goalText">Glúteo Empinado</strong></div>
+        <span class="diag-score">94/100 · Perfil Compatível</span>
+      </div>
+      <div class="diag-track"><div class="diag-fill" id="diagFill"></div></div>
+      <div class="diag-steps">
+        <div class="diag-step"><b>Dia 7</b>Ativação neural</div>
+        <div class="diag-step"><b>Dia 14</b>Firmeza no jeans</div>
+        <div class="diag-step"><b>Dia 28</b>Contorno empinado</div>
+      </div>
+    </section>
 
     <h1>
-      Se a sua coxa engrossa e o bumbum continua murcho, você tem <span class="gold">Amnésia Glútea</span> — e <span>8 minutos numa cadeira</span> resolvem o que 1 ano de agachamento não resolveu.
+      Coxa grossa e bumbum murcho? Você tem <span>Amnésia Glútea</span> — e 8 min numa cadeira destravam em 28 dias.
     </h1>
 
-    <p class="lead">
-      Não é falta de força de vontade nem genética ruim. <strong>Ficar sentada desliga o nervo do glúteo</strong> e obriga a coxa a trabalhar dobrado em qualquer treino comum.
-    </p>
+    <p class="subhead">Assista ao resumo de 1min58 abaixo ou role para liberar seu Mini-App.</p>
 
-    <div class="ba-card">
-      <img src="img/real_ba_2.jpg" alt="Antes e Depois real de 28 dias sem academia" />
-      <div class="ba-caption">
-        <div class="bad">❌ DIA 1: Glúteo "apagado" e sem projeção</div>
-        <div class="good">✅ DIA 28: Levantado, firme e arredondado</div>
+    <!-- Optional 9:16 Mini-VSL -->
+    <section class="vsl-card">
+      <div class="vsl-frame">
+        <video id="miniVslVideo" src="img/mini_vsl_aida.mp4" poster="img/real_ponte.jpg" playsinline webkit-playsinline preload="metadata"></video>
+        <div class="vsl-overlay" id="miniVslOverlay">
+          <div class="vsl-play-pill">🔊 Assistir resumo (1min58)</div>
+        </div>
       </div>
-    </div>
+      <div class="vsl-caption-bar">Prefere assistir? Entenda o método em 1min58 (não trava a página)</div>
+    </section>
 
     <button class="cta-btn cta-soft" type="button" id="topPlanBtn">
-      <span>VER MEU PLANO DE 28 DIAS ↓</span>
-      <small>Veja abaixo a prova real e como funciona em 8 min/dia</small>
+      <span>PULAR PARA O MEU MINI-APP ↓</span>
+      <small>Veja a prova real e a condição de R$ 37,90 abaixo</small>
     </button>
 
     <section class="card prose">
       <h2 class="card-h2">Por que a <span>Sequência Africana de 8 Minutos</span> acorda o glúteo na primeira semana</h2>
       <p>
-        Mulheres que trabalham o dia todo fora ou passam horas sentadas desenvolvem <strong>Amnésia Glútea</strong>: o cérebro simplesmente para de recrutar o glúteo máximo durante o movimento.
+        Passar horas sentada desliga o sinal do glúteo máximo — um quadro real chamado <strong>Amnésia Glútea</strong>. Quando você agacha na academia, a frente da coxa rouba até 80% do esforço.
       </p>
       <p>
-        Essa sequência africana combina <strong>ativação angular em 3 planos + isometria curta</strong>, exatamente nos ângulos que o agachamento pesado na academia não alcança.
+        A sequência africana combina <strong>ativação angular em 3 planos + isometria curta</strong>, alcançando exatamente as fibras profundas que o agachamento pesado não acorda.
       </p>
       <p>
-        Em apenas 8 minutos na sala de casa, usando uma cadeira e um tapete, você religa a fibra certa — sem engrossar a frente da coxa e sem doer o joelho.
+        Em apenas 8 minutos antes do banho, usando uma cadeira e um tapete, você ativa o glúteo sem engrossar a coxa e sem forçar o joelho.
       </p>
       <div class="highlight-box">
-        <strong>Raio-X do erro:</strong> Veja abaixo a diferença entre o treino comum (que sobrecarrega a coxa) e a ativação africana direta no glúteo:
+        <strong>Raio-X do erro:</strong> Veja a diferença entre o treino comum e a ativação africana direta no glúteo:
       </div>
-      <img class="anatomy-img" src="img/mechanism_anatomy.jpg" alt="Treino comum vs Ativação Africana" />
+      <img class="media-img" src="img/mechanism_anatomy.jpg" alt="Treino comum vs Ativação Africana" />
     </section>
 
     <section class="card">
-      <h2 class="card-h2">Veja na prática como funciona <span class="gold">em casa</span></h2>
-      <div class="loop-wrap">
-        <video src="img/rotina_8min_loop.mp4" autoplay loop muted playsinline preload="metadata"></video>
-        <div class="loop-bar">▶ Rotina guiada de 8 min/dia · Sem aparelhos · Sem impacto</div>
-      </div>
-      <img class="anatomy-img" src="img/real_ponte.jpg" alt="Elevação pélvica guiada em casa" />
-      <div class="anchor-box">
-        Pare e faça a conta: na academia você gasta <strong>R$ 150/mês + 1 hora do seu dia</strong> todo mês pra ficar com a coxa pesada e o joelho doendo. Aqui são <strong>8 minutos antes do banho</strong>, usando a cadeira da cozinha, por <strong>R$ 37,90 uma única vez</strong> (menos de <strong>R$ 1,35 por dia</strong> do desafio).
-      </div>
-    </section>
-
-    <section class="card">
-      <h2 class="card-h2">Resultados reais <span>no espelho e no jeans</span></h2>
+      <h2 class="card-h2">Resultados reais <span>no espelho e na legging</span></h2>
       <div class="ba-card">
-        <img src="img/real_ba_1.jpg" alt="Antes e depois real firmeza e contorno em 28 dias" />
+        <img src="img/real_ba_2.jpg" alt="Antes e Depois real de 28 dias sem academia" />
         <div class="ba-caption">
-          <div class="bad">Antes: Flacidez e queda inferior</div>
-          <div class="good">Depois: Contorno firme e empinado</div>
+          <div class="bad">❌ DIA 1: Glúteo apagado</div>
+          <div class="good">✅ DIA 28: Levantado e redondo</div>
+        </div>
+      </div>
+
+      <div class="ba-card">
+        <img src="img/real_ba_1.jpg" alt="Antes e depois real firmeza e contorno" />
+        <div class="ba-caption">
+          <div class="bad">Antes: Flacidez inferior</div>
+          <div class="good">Depois: Contorno firme</div>
         </div>
       </div>
 
@@ -576,7 +665,7 @@
             <div class="wa-time">19:42 <span class="ticks">✓✓</span></div>
           </div>
           <div class="wa-msg me">
-            Que evolução absurdamente rápida Camila! E o joelho?
+            Que evolução rápida Camila! E o joelho?
             <div class="wa-time">19:44 <span class="ticks">✓✓</span></div>
           </div>
           <div class="wa-msg">
@@ -605,7 +694,7 @@
     </section>
 
     <section class="card">
-      <h2 class="card-h2">Academia Comum <span>vs.</span> Mini-App 8 Minutos</h2>
+      <h2 class="card-h2">Academia Comum <span>vs.</span> Mini-App 28 Dias</h2>
       <div class="cmp-grid">
         <div class="cmp-col bad">
           <h3>❌ Academia Comum</h3>
@@ -621,23 +710,26 @@
           <ul>
             <li>• R$ 37,90 uma única vez</li>
             <li>• Isola direto o glúteo</li>
-            <li>• Zero aparelhos e zero impacto</li>
-            <li>• Timer de 8 min + checklist diário</li>
+            <li>• Zero aparelhos e impacto</li>
+            <li>• Timer 8 min + checklist diário</li>
           </ul>
         </div>
+      </div>
+      <div class="anchor-box">
+        Faça a conta: <strong>8 minutos antes do banho</strong>, usando a cadeira da cozinha, por <strong>R$ 37,90 uma única vez</strong> (menos de <strong>R$ 1,35 por dia</strong> do desafio).
       </div>
     </section>
 
     <section class="offer-box" id="oferta">
       <div class="offer-tag">📱 ACESSO IMEDIATO NO CELULAR</div>
       <h2 class="card-h2" style="text-align:center;">Mini-App <span>Desafio Bumbum Africano</span> 28 Dias</h2>
-      <img class="anatomy-img" src="img/protocol_mockup.jpg" alt="Mini-App Desafio Bumbum Africano e 3 Bônus" />
+      <img class="media-img" src="img/protocol_mockup.jpg" alt="Mini-App Desafio Bumbum Africano e 3 Bônus" />
 
       <ul class="stack-list">
-        <li><div><strong>Mini-App Desafio 28 Dias no Celular</strong><br><small style="color:var(--muted);">Timer de 8 min integrado + checklist Dia 1 → Dia 28 + aulas em vídeo</small></div><span>R$ 197,00</span></li>
-        <li class="free"><div><strong>BÔNUS 1: Protocolo Zero Celulite 30 Dias</strong><br><small style="color:var(--muted);">Rotina rápida para pele lisa e firme</small></div><span>GRÁTIS</span></li>
-        <li class="free"><div><strong>BÔNUS 2: Guia Alimentação Firme</strong><br><small style="color:var(--muted);">Foco em colágeno e tônus sem dieta restritiva</small></div><span>GRÁTIS</span></li>
-        <li class="free"><div><strong>BÔNUS 3: Treino Express 8 Min</strong><br><small style="color:var(--muted);">Sequência turbo para dias corridos e viagens</small></div><span>GRÁTIS</span></li>
+        <li><div><strong>Mini-App Desafio 28 Dias no Celular</strong><br><small>Timer de 8 min integrado + checklist Dia 1 → Dia 28 + aulas em vídeo</small></div><span>R$ 197,00</span></li>
+        <li class="free"><div><strong>BÔNUS 1: Protocolo Zero Celulite 30 Dias</strong><br><small>Rotina rápida para pele lisa e firme</small></div><span>GRÁTIS</span></li>
+        <li class="free"><div><strong>BÔNUS 2: Guia Alimentação Firme</strong><br><small>Foco em colágeno e tônus sem dieta restritiva</small></div><span>GRÁTIS</span></li>
+        <li class="free"><div><strong>BÔNUS 3: Treino Express 8 Min</strong><br><small>Sequência turbo para dias corridos e viagens</small></div><span>GRÁTIS</span></li>
       </ul>
 
       <div class="price-box">
@@ -655,7 +747,7 @@
         <div class="guarantee-seal">45 DIAS<br>RISCO<br>ZERO</div>
         <div>
           <h3>Garantia Blindada de 45 Dias</h3>
-          <p>Use o Mini-App por 45 dias. Se não sentir firmeza e contorno no espelho, devolvemos 100% dos seus R$ 37,90 sem perguntas.</p>
+          <p>Use o Mini-App por 45 dias. Se não sentir firmeza e contorno no espelho, devolvemos 100% dos seus R$ 37,90.</p>
         </div>
       </div>
     </section>
@@ -664,7 +756,7 @@
       <h2 class="card-h2">Dúvidas rápidas</h2>
       <div class="faq-item">
         <button class="faq-q" type="button">Como acesso o Mini-App depois de pagar? <span>+</span></button>
-        <div class="faq-a">Assim que o pagamento confirma (no PIX cai em segundos), você recebe o link do Mini-App, seu e-mail e senha direto no WhatsApp e no e-mail. Dá pra salvar na tela inicial do celular como aplicativo.</div>
+        <div class="faq-a">Assim que o pagamento confirma (no PIX cai em segundos), você recebe o link do Mini-App, seu e-mail e senha direto no WhatsApp e no e-mail.</div>
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button">Preciso de academia ou aparelho? <span>+</span></button>
@@ -687,37 +779,81 @@
     </button>
   </div>
 
+  <!-- Exit-Intent Backredirect Modal -->
+  <div class="back-modal" id="backModal">
+    <div class="back-box">
+      <div class="offer-tag">🎁 CONDIÇÃO ÚNICA DE SAÍDA · R$ 10 OFF</div>
+      <h2 class="card-h2" style="color:#fff;text-align:center;">⏳ ESPERA! NÃO FECHA AINDA</h2>
+      <p style="font-size:13.5px;color:#eadde4;">
+        De <s>R$ 37,90</s> por apenas <strong style="color:#00d26a;font-size:16px;">R$ 27,90</strong> — condição única de saída com acesso imediato ao Mini-App + 3 bônus e garantia de 45 dias.
+      </p>
+      <button class="cta-btn" type="button" id="backCtaBtn">
+        <span>LIBERAR POR R$ 27,90 AGORA →</span>
+        <small>Pagamento único · PIX ou Cartão</small>
+      </button>
+      <button class="back-close" type="button" id="closeBackModal">Não obrigada, prefiro sair</button>
+    </div>
+  </div>
+
   <script>
     (function () {
       var CHECKOUT_URL = 'https://pay.kirvano.com/f75d7630-9a61-457e-b6cd-ca617df87fec';
       var BACKREDIRECT_URL = 'https://pay.kirvano.com/e7cc39a5-3784-4d47-a0a0-e597bccd004c';
 
+      // Map ?goal safely (never show "Glúteo Durinho")
       var params = new URLSearchParams(window.location.search || '');
-      var goal = params.get('goal');
-      if (goal) {
-        var gt = document.getElementById('goalText');
-        if (gt) gt.textContent = 'Glúteo ' + goal;
-      }
+      var rawGoal = (params.get('goal') || '').trim().toLowerCase();
+      var goalMap = {
+        'empinado': 'Glúteo Empinado',
+        'esculpido': 'Glúteo Firme e Redondo',
+        'durinho': 'Glúteo Firme e Redondo',
+        'redondinho': 'Glúteo Firme e Redondo'
+      };
+      var displayGoal = goalMap[rawGoal] || 'Glúteo Empinado';
+      var gt = document.getElementById('goalText');
+      if (gt) gt.textContent = displayGoal;
+
+      // Animate compatibility bar to 94%
+      setTimeout(function () {
+        var df = document.getElementById('diagFill');
+        if (df) df.style.width = '94%';
+      }, 120);
 
       try {
-        if (window.ttq) ttq.track('ViewContent', { content_name: 'tsl_amnesia_glutea' });
-        if (window.fbq) fbq('track', 'ViewContent', { content_name: 'tsl_amnesia_glutea' });
+        if (window.ttq) ttq.track('ViewContent', { content_name: 'tsl_hibrida_amnesia_glutea' });
+        if (window.fbq) fbq('track', 'ViewContent', { content_name: 'tsl_hibrida_amnesia_glutea' });
       } catch (e) {}
 
-      // Smooth scroll top button without mutating history hash
+      // Optional Mini-VSL play/pause toggle (never locks scroll or CTA)
+      var vslVid = document.getElementById('miniVslVideo');
+      var vslOv = document.getElementById('miniVslOverlay');
+      if (vslVid && vslOv) {
+        vslOv.addEventListener('click', function () {
+          vslOv.classList.add('hidden');
+          vslVid.controls = true;
+          vslVid.muted = false;
+          try {
+            var p = vslVid.play();
+            if (p && typeof p.catch === 'function') p.catch(function () {});
+          } catch (e) {}
+          try {
+            if (window.ttq) ttq.track('ViewContent', { content_name: 'mini_vsl_started' });
+            if (window.fbq) fbq('track', 'ViewContent', { content_name: 'mini_vsl_started' });
+          } catch (e) {}
+        });
+      }
+
+      // Smooth scroll button
       var topPlanBtn = document.getElementById('topPlanBtn');
       var offerEl = document.getElementById('oferta');
       if (topPlanBtn && offerEl) {
         topPlanBtn.addEventListener('click', function () {
-          try {
-            offerEl.scrollIntoView({ behavior: 'smooth' });
-          } catch (e) {
-            window.scrollTo(0, offerEl.offsetTop || 0);
-          }
+          try { offerEl.scrollIntoView({ behavior: 'smooth' }); }
+          catch (e) { window.scrollTo(0, offerEl.offsetTop || 0); }
         });
       }
 
-      // Sticky bar always opens checkout cleanly
+      // Sticky CTA goes directly to checkout
       var stickyCta = document.getElementById('stickyCta');
       if (stickyCta) {
         stickyCta.addEventListener('click', function () {
@@ -735,24 +871,39 @@
         })(qs[i]);
       }
 
-      // Backredirect: ao clicar em Voltar no navegador, redireciona direto pro link de R$ 27,90
-      var backShown = false;
+      // Backredirect: Back button -> direct R$27,90 checkout; Desktop exit intent -> R$27,90 modal
       var isGoingCheckout = false;
-      function triggerBackRedirect() {
-        if (backShown || isGoingCheckout) return;
-        backShown = true;
-        window.goCheckout(BACKREDIRECT_URL, 27.90);
+      var modal = document.getElementById('backModal');
+      var closeBtn = document.getElementById('closeBackModal');
+      var backCtaBtn = document.getElementById('backCtaBtn');
+      var exitShown = false;
+
+      if (closeBtn && modal) {
+        closeBtn.addEventListener('click', function () { modal.classList.remove('open'); });
       }
+      if (backCtaBtn) {
+        backCtaBtn.addEventListener('click', function () {
+          window.goCheckout(BACKREDIRECT_URL, 27.90);
+        });
+      }
+
       try {
         history.replaceState({ tslBase: true }, '', window.location.href);
         history.pushState({ tslGuard: true }, '', window.location.href);
         window.addEventListener('popstate', function (ev) {
           if (isGoingCheckout) return;
           if (ev.state && ev.state.tslBase) {
-            triggerBackRedirect();
+            window.goCheckout(BACKREDIRECT_URL, 27.90);
           }
         });
       } catch (e) {}
+
+      document.addEventListener('mouseleave', function (e) {
+        if (!exitShown && !isGoingCheckout && e.clientY <= 0 && !e.relatedTarget && modal) {
+          exitShown = true;
+          modal.classList.add('open');
+        }
+      });
 
       window.goCheckout = function (customUrl, customVal) {
         isGoingCheckout = true;
