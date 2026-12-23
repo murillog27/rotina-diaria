@@ -335,12 +335,16 @@
         var qs = window.location.search || '';
         window.location.href = target + qs;
       }
-      document.getElementById('startBtn').addEventListener('click', goNext);
-      document.getElementById('heroCard').addEventListener('click', goNext);
-      var pill = document.querySelector('.pill');
-      if (pill) { pill.style.cursor = 'pointer'; pill.addEventListener('click', goNext); }
-      var trust = document.querySelector('.trust-row');
-      if (trust) { trust.style.cursor = 'pointer'; trust.addEventListener('click', goNext); }
+      try {
+        var startBtn = document.getElementById('startBtn');
+        if (startBtn) startBtn.addEventListener('click', goNext);
+        var heroCard = document.getElementById('heroCard');
+        if (heroCard) heroCard.addEventListener('click', goNext);
+        var pill = document.querySelector('.pill');
+        if (pill) { pill.style.cursor = 'pointer'; pill.addEventListener('click', goNext); }
+        var trust = document.querySelector('.trust-row');
+        if (trust) { trust.style.cursor = 'pointer'; trust.addEventListener('click', goNext); }
+      } catch (e) {}
     })();
   </script>
 </body>
