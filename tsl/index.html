@@ -515,10 +515,10 @@
       </div>
     </div>
 
-    <a class="cta-btn cta-soft" href="#oferta">
+    <button class="cta-btn cta-soft" type="button" id="topPlanBtn">
       <span>VER MEU PLANO DE 28 DIAS ↓</span>
       <small>Veja abaixo a prova real e como funciona em 8 min/dia</small>
-    </a>
+    </button>
 
     <section class="card prose">
       <h2 class="card-h2">Por que a <span>Sequência Africana de 8 Minutos</span> acorda o glúteo na primeira semana</h2>
@@ -680,9 +680,9 @@
   </main>
 
   <div class="sticky-bar">
-    <a class="cta-btn" href="#oferta" id="stickyCta">
+    <button class="cta-btn" type="button" id="stickyCta">
       <span>QUERO O MINI-APP POR R$ 37,90 →</span>
-    </a>
+    </button>
   </div>
 
   <!-- Backredirect Modal -->
@@ -718,16 +718,24 @@
         if (window.fbq) fbq('track', 'ViewContent', { content_name: 'tsl_amnesia_glutea' });
       } catch (e) {}
 
-      // Sticky bar: goes to #oferta while above offer, or direct checkout once offer is reached
-      var stickyCta = document.getElementById('stickyCta');
+      // Smooth scroll top button without mutating history hash
+      var topPlanBtn = document.getElementById('topPlanBtn');
       var offerEl = document.getElementById('oferta');
-      if (stickyCta && offerEl) {
-        stickyCta.addEventListener('click', function (ev) {
-          var rect = offerEl.getBoundingClientRect();
-          if (rect.top < window.innerHeight * 0.85) {
-            ev.preventDefault();
-            window.goCheckout();
+      if (topPlanBtn && offerEl) {
+        topPlanBtn.addEventListener('click', function () {
+          try {
+            offerEl.scrollIntoView({ behavior: 'smooth' });
+          } catch (e) {
+            window.scrollTo(0, offerEl.offsetTop || 0);
           }
+        });
+      }
+
+      // Sticky bar always opens checkout cleanly
+      var stickyCta = document.getElementById('stickyCta');
+      if (stickyCta) {
+        stickyCta.addEventListener('click', function () {
+          window.goCheckout(CHECKOUT_URL, 37.90);
         });
       }
 
@@ -741,12 +749,13 @@
         })(qs[i]);
       }
 
-      // Backredirect via History API + exit intent
+      // Backredirect ONLY when user really presses Back (popstate) or exits top viewport
       var backShown = false;
+      var isGoingCheckout = false;
       var modal = document.getElementById('backModal');
       var closeBtn = document.getElementById('closeBackModal');
       function showBackModal() {
-        if (backShown || !modal) return;
+        if (backShown || isGoingCheckout || !modal) return;
         backShown = true;
         modal.classList.add('open');
       }
@@ -754,14 +763,15 @@
         closeBtn.addEventListener('click', function () { modal.classList.remove('open'); });
       }
       try {
-        history.pushState({ tsl: 1 }, '', window.location.href);
-        window.addEventListener('popstate', function () {
-          showBackModal();
+        history.replaceState({ tslBase: true }, '', window.location.href);
+        history.pushState({ tslGuard: true }, '', window.location.href);
+        window.addEventListener('popstate', function (ev) {
+          if (isGoingCheckout) return;
+          if (ev.state && ev.state.tslBase) {
+            showBackModal();
+          }
         });
       } catch (e) {}
-      document.addEventListener('mouseleave', function (e) {
-        if (e.clientY <= 4) showBackModal();
-      });
 
       var backCtaBtn = document.getElementById('backCtaBtn');
       if (backCtaBtn) {
@@ -771,6 +781,7 @@
       }
 
       window.goCheckout = function (customUrl, customVal) {
+        isGoingCheckout = true;
         var base = customUrl || CHECKOUT_URL;
         var val = typeof customVal === 'number' ? customVal : 37.90;
         try {
