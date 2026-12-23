@@ -299,10 +299,17 @@
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      object-fit: cover;
-      filter: blur(1.2px);
-      border: 1px solid rgba(255,255,255,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.22);
+      flex-shrink: 0;
     }
+    .wa-avatar.c1 { background: linear-gradient(135deg, #e91e63, #880e4f); }
+    .wa-avatar.c2 { background: linear-gradient(135deg, #7c4dff, #311b92); }
     .wa-name { font-size: 13.5px; font-weight: 700; color: #e9edef; }
     .wa-status { font-size: 11px; color: #8696a0; }
     .wa-body {
@@ -554,7 +561,7 @@
 
       <div class="wa-card">
         <div class="wa-head">
-          <img class="wa-avatar" src="img/real_espelho_1.jpg" alt="Camila" />
+          <div class="wa-avatar c1">C</div>
           <div>
             <div class="wa-name">Camila R. · Aluna Turma 04</div>
             <div class="wa-status">online hoje</div>
@@ -562,8 +569,8 @@
         </div>
         <div class="wa-body">
           <div class="wa-msg">
-            <img class="wa-photo" src="img/real_espelho_1.jpg" alt="Resultado na legging" />
-            amiga olha isso kkk tô chocada, minha calça 40 que ficava sobrando pano atrás ficou certinha na semana 2!! 😭🍑
+            <img class="wa-photo" src="img/real_espelho_1.jpg" alt="Resultado na legging azul" />
+            amiga olha isso kkk tô chocada, minha legging azul que ficava sobrando pano atrás ficou certinha na semana 2!! 😭🍑
             <div class="wa-time">19:42 <span class="ticks">✓✓</span></div>
           </div>
           <div class="wa-msg me">
@@ -579,7 +586,7 @@
 
       <div class="wa-card">
         <div class="wa-head">
-          <img class="wa-avatar" src="img/real_espelho_2.jpg" alt="Patrícia" />
+          <div class="wa-avatar c2">P</div>
           <div>
             <div class="wa-name">Patrícia M. · 41 anos</div>
             <div class="wa-status">visto por último hoje</div>
@@ -681,14 +688,14 @@
   <!-- Backredirect Modal -->
   <div class="back-modal" id="backModal">
     <div class="back-box">
-      <div class="offer-tag">⏳ ESPERA! NÃO FECHA AINDA</div>
-      <h2 class="card-h2" style="text-align:center;">Você vai perder a vaga do seu diagnóstico por <span>menos de R$ 1,35/dia</span>?</h2>
+      <div class="offer-tag">🎁 DESCONTO SECRETO DE SAÍDA · R$ 10 OFF</div>
+      <h2 class="card-h2" style="text-align:center;">Espera! Leve o Mini-App completo por apenas <span>R$ 27,90</span></h2>
       <p style="font-size:13.5px;color:#eadde4;">
-        Restam só <strong>7 vagas hoje</strong> com o Mini-App Desafio 28 Dias + os 3 bônus liberados e <strong>45 dias de garantia risco zero</strong>.
+        Não queremos que você desista agora. Liberei <strong>R$ 10,00 de desconto imediato</strong> no seu diagnóstico para você testar hoje com <strong>45 dias de garantia risco zero</strong>.
       </p>
-      <button class="cta-btn" type="button" onclick="goCheckout()">
-        <span>GARANTIR MINHA VAGA POR R$ 37,90 →</span>
-        <small>Acesso imediato no WhatsApp + E-mail</small>
+      <button class="cta-btn" type="button" id="backCtaBtn">
+        <span>LIBERAR POR R$ 27,90 AGORA →</span>
+        <small>Pagamento único · Acesso imediato no WhatsApp + E-mail</small>
       </button>
       <button class="back-close" type="button" id="closeBackModal">Não obrigada, prefiro continuar pagando academia</button>
     </div>
@@ -697,7 +704,7 @@
   <script>
     (function () {
       var CHECKOUT_URL = 'https://pay.kirvano.com/f75d7630-9a61-457e-b6cd-ca617df87fec';
-      var BACKREDIRECT_URL = CHECKOUT_URL; // Troque aqui se criar um link Kirvano exclusivo de R$ 24,90/27,90
+      var BACKREDIRECT_URL = 'https://pay.kirvano.com/e7cc39a5-3784-4d47-a0a0-e597bccd004c';
 
       var params = new URLSearchParams(window.location.search || '');
       var goal = params.get('goal');
@@ -756,20 +763,28 @@
         if (e.clientY <= 4) showBackModal();
       });
 
-      window.goCheckout = function (customUrl) {
+      var backCtaBtn = document.getElementById('backCtaBtn');
+      if (backCtaBtn) {
+        backCtaBtn.addEventListener('click', function () {
+          window.goCheckout(BACKREDIRECT_URL, 27.90);
+        });
+      }
+
+      window.goCheckout = function (customUrl, customVal) {
         var base = customUrl || CHECKOUT_URL;
+        var val = typeof customVal === 'number' ? customVal : 37.90;
         try {
           if (window.ttq) {
             ttq.track('InitiateCheckout', {
               content_name: 'Metodo Bumbum Africano TSL',
-              value: 37.90,
+              value: val,
               currency: 'BRL'
             });
           }
           if (window.fbq) {
             fbq('track', 'InitiateCheckout', {
               content_name: 'Metodo Bumbum Africano TSL',
-              value: 37.90,
+              value: val,
               currency: 'BRL'
             });
           }
