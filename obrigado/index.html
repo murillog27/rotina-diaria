@@ -19,6 +19,21 @@
 }(window, document, 'ttq');
 </script>
 
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '24101959242827826');
+fbq('track', 'PageView');
+</script>
+<!-- End Meta Pixel Code -->
+
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
@@ -301,6 +316,15 @@
                 content_name: 'Método Bumbum Africano',
                 contents: [{ content_id: 'MBA-001', content_name: 'Método Bumbum Africano', price: valorCompra, quantity: 1 }]
               }, pedido ? { event_id: 'purchase-' + pedido } : undefined);
+            }
+            if (window.fbq) {
+              window.fbq('track', 'Purchase', {
+                value: valorCompra,
+                currency: 'BRL',
+                content_type: 'product',
+                content_name: 'Método Bumbum Africano',
+                content_ids: ['MBA-001']
+              }, pedido ? { eventID: 'purchase-' + pedido } : undefined);
             }
           } catch (e) {}
         })();
