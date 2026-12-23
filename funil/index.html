@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#23121c" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <title>Diagnóstico | Método Bumbum Africano em 28 Dias</title>
@@ -987,7 +988,7 @@
         <button class="back-btn hidden" id="backBtn" type="button" aria-label="Voltar">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
         </button>
-        <img class="logo" src="img/logo.webp" alt="Método Curvas" />
+        <img class="logo" src="img/logo.webp" alt="Método Bumbum Africano" />
         <span class="step-badge" id="stepBadge">1 / 6</span>
       </div>
       <div class="progress-track">
@@ -1054,10 +1055,10 @@
             <span class="arrow-pill">→</span>
           </div>
         </button>
-        <button class="photo-card glute-card" type="button" data-answer="goal" data-val="Durinho">
-          <img src="img/gluteo-3.webp?v=2" alt="Bumbum Durinho" />
+        <button class="photo-card glute-card" type="button" data-answer="goal" data-val="Firme e Redondo">
+          <img src="img/gluteo-3.webp?v=2" alt="Bumbum Firme e Redondo" />
           <div class="photo-card-footer">
-            <strong>Durinho</strong>
+            <strong>Firme e Redondo</strong>
             <span class="arrow-pill">→</span>
           </div>
         </button>
@@ -1202,7 +1203,7 @@
     <section class="step" data-step="6">
       <p class="eyebrow">Última Etapa · Liberação do Vídeo</p>
       <h1 class="q-title">Se eu te mostrar o <span>passo a passo exato</span> agora, você promete aplicar por 28 dias?</h1>
-      <p class="q-sub">Só liberamos o vídeo confidencial do Coach Baptista para quem está decidida a virar o jogo.</p>
+      <p class="q-sub">Só liberamos o seu diagnóstico completo e o protocolo de 8 minutos para quem está decidida a aplicar.</p>
 
       <div class="photo-grid">
         <button class="photo-card" type="button" data-answer="commit" data-val="100%">
@@ -1258,16 +1259,6 @@
           <div class="check-row" id="chk1"><span class="check-dot">✓</span> Calculando bloqueio das fibras para bumbum <b id="goalMirror">Empinado</b></div>
           <div class="check-row" id="chk2"><span class="check-dot">✓</span> Montando sequência africana de 8 min em casa</div>
           <div class="check-row" id="chk3"><span class="check-dot">✓</span> Perfil APROVADO — liberando seu diagnóstico personalizado</div>
-        </div>
-
-        <div class="evo-card">
-          <div class="evo-title">Projeção de ativação glútea (28 dias)</div>
-          <div class="evo-bars">
-            <div class="evo-col"><div class="evo-bar" style="height:24%"></div><span>Dia 1</span></div>
-            <div class="evo-col"><div class="evo-bar" style="height:48%"></div><span>Dia 7</span></div>
-            <div class="evo-col"><div class="evo-bar" style="height:74%"></div><span>Dia 14</span></div>
-            <div class="evo-col"><div class="evo-bar" style="height:100%"></div><span>Dia 28</span></div>
-          </div>
         </div>
       </div>
     </section>
@@ -1380,7 +1371,7 @@
 
             var targetStep = currentStep + 1;
             try {
-              if (window.ttq) ttq.track('ViewContent', { content_name: 'quiz_step_' + currentStep + '_' + val });
+              if (window.ttq) ttq.track('QuizStep' + currentStep, { content_name: val });
             } catch (e) {}
 
             setTimeout(function () {
@@ -1422,7 +1413,7 @@
           ? function () { return performance.now(); }
           : function () { return Date.now(); };
         var start = nowFn();
-        var dur = 3200;
+        var dur = 1500;
         var raf = window.requestAnimationFrame || function (cb) { return setTimeout(function () { cb(nowFn()); }, 16); };
 
         function tick(now) {

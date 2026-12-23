@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#23121c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Diagnóstico: Amnésia Glútea · Protocolo 8 Minutos</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <title>Diagnóstico: Amnésia Glútea · Método Bumbum Africano</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800;900&display=swap" rel="stylesheet" />
@@ -46,6 +47,9 @@
 
   <style>
     :root {
+      --hero-bg: #23121c;
+      --hero-card: #2d1825;
+      --hero-border: rgba(255, 255, 255, 0.12);
       --bg: #faf7f9;
       --surface: #ffffff;
       --surface-soft: #f5edf2;
@@ -56,7 +60,6 @@
       --pink-soft: #fde8f5;
       --green: #00d26a;
       --green-dark: #00a854;
-      --gold: #f59e0b;
       --border: #eadde5;
       --dark-bg: #160912;
       --dark-card: #22101c;
@@ -76,14 +79,15 @@
     }
 
     .topbar {
-      background: var(--ink);
-      color: #fff;
+      background: #170b12;
+      color: #fff8fb;
       font-size: 11.5px;
       font-weight: 700;
       padding: 8px 14px;
       position: sticky;
       top: 0;
       z-index: 40;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
     .topbar-inner {
       max-width: 440px;
@@ -108,23 +112,28 @@
       border-radius: 999px;
     }
 
-    .shell {
+    /* Dark First Fold (#23121c matching / and /funil/) */
+    .hero-fold {
+      background: var(--hero-bg);
+      color: #fff8fb;
+      padding: 14px 0 26px;
+      border-bottom: 3px solid var(--pink);
+    }
+    .hero-inner {
       width: 100%;
       max-width: 440px;
       margin: 0 auto;
-      padding: 16px 16px 96px;
+      padding: 0 16px;
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 16px;
     }
 
-    /* Compact Gamified Diagnostic Card */
     .diag-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: var(--hero-card);
+      border: 1px solid var(--hero-border);
       border-radius: 16px;
       padding: 12px 14px;
-      box-shadow: 0 6px 20px -12px rgba(26, 14, 21, 0.14);
       display: flex;
       flex-direction: column;
       gap: 9px;
@@ -138,7 +147,7 @@
       font-weight: 700;
     }
     .diag-goal {
-      color: var(--ink);
+      color: #fff8fb;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -148,12 +157,13 @@
       height: 8px;
       border-radius: 50%;
       background: var(--green);
+      box-shadow: 0 0 8px var(--green);
       flex-shrink: 0;
     }
     .diag-score {
-      background: #e8fbf1;
-      color: #04783e;
-      border: 1px solid #a7f3cb;
+      background: rgba(0, 210, 106, 0.16);
+      color: #7dffb8;
+      border: 1px solid rgba(0, 210, 106, 0.45);
       padding: 3px 9px;
       border-radius: 999px;
       font-size: 11px;
@@ -163,7 +173,7 @@
     .diag-track {
       width: 100%;
       height: 7px;
-      background: var(--surface-soft);
+      background: rgba(255, 255, 255, 0.1);
       border-radius: 999px;
       overflow: hidden;
     }
@@ -181,18 +191,18 @@
       text-align: center;
     }
     .diag-step {
-      background: var(--bg);
-      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 10px;
       padding: 6px 4px;
       font-size: 10.5px;
       line-height: 1.25;
-      color: var(--body);
+      color: #eadde5;
     }
     .diag-step b {
       display: block;
       font-size: 11px;
-      color: var(--pink);
+      color: #ff66c4;
       margin-bottom: 1px;
     }
 
@@ -203,15 +213,15 @@
       font-weight: 900;
       text-align: center;
       letter-spacing: -0.02em;
-      color: var(--ink);
+      color: #fff8fb;
     }
     h1 span { color: var(--pink); }
 
     .subhead {
-      font-size: 14px;
-      color: var(--body);
+      font-size: 13.5px;
+      color: #d6c2cd;
       text-align: center;
-      margin-top: -10px;
+      margin-top: -6px;
     }
 
     /* Optional 9:16 Mini-VSL Player */
@@ -219,14 +229,14 @@
       background: #12080f;
       border-radius: 18px;
       overflow: hidden;
-      border: 1px solid rgba(248, 21, 167, 0.35);
-      box-shadow: 0 18px 36px -18px rgba(26, 14, 21, 0.4);
+      border: 1px solid rgba(248, 21, 167, 0.45);
+      box-shadow: 0 18px 36px -18px rgba(0, 0, 0, 0.65);
     }
     .vsl-frame {
       position: relative;
       width: 100%;
       aspect-ratio: 9 / 16;
-      max-height: 490px;
+      max-height: 480px;
       background: #0d050a;
       overflow: hidden;
     }
@@ -239,7 +249,7 @@
     .vsl-overlay {
       position: absolute;
       inset: 0;
-      background: rgba(18, 8, 15, 0.46);
+      background: rgba(18, 8, 15, 0.42);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -249,10 +259,7 @@
       padding: 16px;
       transition: opacity 180ms ease-out;
     }
-    .vsl-overlay.hidden {
-      opacity: 0;
-      pointer-events: none;
-    }
+    .vsl-overlay.hidden { opacity: 0; pointer-events: none; }
     .vsl-play-pill {
       background: var(--pink);
       color: #fff;
@@ -270,12 +277,23 @@
     }
     .vsl-overlay:active .vsl-play-pill { transform: scale(0.96); }
     .vsl-caption-bar {
-      background: #1b0c16;
+      background: #170a12;
       color: #f6e7f0;
       font-size: 12px;
       font-weight: 600;
       text-align: center;
       padding: 9px 12px;
+    }
+
+    /* Light Reading Shell */
+    .shell {
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 22px 16px 124px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
     }
 
     .cta-btn {
@@ -446,10 +464,10 @@
       color: #fff8fb;
       border: 2px solid var(--pink);
       border-radius: 20px;
-      padding: 22px 16px;
+      padding: 22px 16px 26px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 15px;
       box-shadow: 0 22px 46px -18px rgba(248, 21, 167, 0.45);
     }
     .offer-box .card-h2 { color: #fff; }
@@ -497,6 +515,7 @@
       display: flex;
       gap: 12px;
       align-items: center;
+      margin-top: 4px;
     }
     .guarantee-seal {
       min-width: 54px;
@@ -526,9 +545,17 @@
     .faq-a { display: none; padding: 0 14px 14px; font-size: 13.5px; color: var(--body); line-height: 1.5; }
     .faq-item.open .faq-a { display: block; }
 
+    .footer {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.5;
+      padding: 6px 0 8px;
+    }
+
     .sticky-bar {
       position: fixed; bottom: 0; left: 0; right: 0;
-      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px);
       border-top: 1px solid var(--border);
       padding: 10px 14px; z-index: 50; display: flex; justify-content: center;
     }
@@ -539,7 +566,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(16, 7, 12, 0.82);
+      background: rgba(16, 7, 12, 0.84);
       z-index: 100;
       align-items: center;
       justify-content: center;
@@ -573,48 +600,51 @@
 <body>
   <div class="topbar">
     <div class="topbar-inner">
-      <div>⚡ Condição do seu diagnóstico: restam <strong>7 vagas hoje</strong> com Mini-App + 3 bônus por R$ 37,90 (depois volta p/ R$ 97) · 89% preenchido</div>
+      <div>⚡ Condição do seu diagnóstico: restam <strong>7 vagas hoje</strong> de <s>R$ 197,00</s> por <strong>R$ 37,90</strong> · 89% preenchido</div>
       <div class="batch-bar"><div class="batch-fill"></div></div>
     </div>
   </div>
 
-  <main class="shell">
-    <!-- Gamified Diagnostic Card -->
-    <section class="diag-card" aria-label="Diagnóstico personalizado">
-      <div class="diag-top">
-        <div class="diag-goal"><span class="dot"></span> Objetivo: <strong id="goalText">Glúteo Empinado</strong></div>
-        <span class="diag-score">94/100 · Perfil Compatível</span>
-      </div>
-      <div class="diag-track"><div class="diag-fill" id="diagFill"></div></div>
-      <div class="diag-steps">
-        <div class="diag-step"><b>Dia 7</b>Ativação neural</div>
-        <div class="diag-step"><b>Dia 14</b>Firmeza no jeans</div>
-        <div class="diag-step"><b>Dia 28</b>Contorno empinado</div>
-      </div>
-    </section>
-
-    <h1>
-      Coxa grossa e bumbum murcho? Você tem <span>Amnésia Glútea</span> — e 8 min numa cadeira destravam em 28 dias.
-    </h1>
-
-    <p class="subhead">Assista ao resumo de 1min58 abaixo ou role para liberar seu Mini-App.</p>
-
-    <!-- Optional 9:16 Mini-VSL -->
-    <section class="vsl-card">
-      <div class="vsl-frame">
-        <video id="miniVslVideo" src="img/mini_vsl_aida.mp4" poster="img/real_ponte.jpg" playsinline webkit-playsinline preload="metadata"></video>
-        <div class="vsl-overlay" id="miniVslOverlay">
-          <div class="vsl-play-pill">🔊 Assistir resumo (1min58)</div>
+  <!-- Dark First Fold (#23121c) continuing seamlessly from / and /funil/ -->
+  <section class="hero-fold">
+    <div class="hero-inner">
+      <section class="diag-card" aria-label="Diagnóstico personalizado">
+        <div class="diag-top">
+          <div class="diag-goal"><span class="dot"></span> Objetivo: <strong id="goalText">Glúteo Empinado</strong></div>
+          <span class="diag-score">94/100 · Perfil Compatível</span>
         </div>
-      </div>
-      <div class="vsl-caption-bar">Prefere assistir? Entenda o método em 1min58 (não trava a página)</div>
-    </section>
+        <div class="diag-track"><div class="diag-fill" id="diagFill"></div></div>
+        <div class="diag-steps">
+          <div class="diag-step"><b>Dia 7</b>Ativação</div>
+          <div class="diag-step"><b>Dia 14</b>Firmeza no jeans</div>
+          <div class="diag-step"><b>Dia 28</b>Contorno empinado</div>
+        </div>
+      </section>
 
-    <button class="cta-btn cta-soft" type="button" id="topPlanBtn">
-      <span>PULAR PARA O MEU MINI-APP ↓</span>
-      <small>Veja a prova real e a condição de R$ 37,90 abaixo</small>
-    </button>
+      <h1>
+        Coxa grossa e bumbum murcho? Você tem <span>Amnésia Glútea</span> — e 8 min numa cadeira destravam em 28 dias.
+      </h1>
 
+      <p class="subhead">Assista ao resumo de 1min58 abaixo ou role para liberar seu Mini-App.</p>
+
+      <section class="vsl-card">
+        <div class="vsl-frame">
+          <video id="miniVslVideo" src="img/mini_vsl_aida.mp4" poster="img/real_ponte.jpg" playsinline webkit-playsinline preload="metadata"></video>
+          <div class="vsl-overlay" id="miniVslOverlay">
+            <div class="vsl-play-pill">🔊 Assistir resumo (1min58)</div>
+          </div>
+        </div>
+        <div class="vsl-caption-bar">Prefere assistir? Entenda o método em 1min58</div>
+      </section>
+
+      <button class="cta-btn cta-soft" type="button" id="topPlanBtn">
+        <span>PULAR PARA O MEU MINI-APP ↓</span>
+        <small>Veja a prova real e a condição de R$ 37,90 abaixo</small>
+      </button>
+    </div>
+  </section>
+
+  <main class="shell">
     <section class="card prose">
       <h2 class="card-h2">Por que a <span>Sequência Africana de 8 Minutos</span> acorda o glúteo na primeira semana</h2>
       <p>
@@ -629,7 +659,7 @@
       <div class="highlight-box">
         <strong>Raio-X do erro:</strong> Veja a diferença entre o treino comum e a ativação africana direta no glúteo:
       </div>
-      <img class="media-img" src="img/mechanism_anatomy.jpg" alt="Treino comum vs Ativação Africana" />
+      <img class="media-img" src="img/mechanism_anatomy.webp" alt="Treino comum vs Ativação Africana" />
     </section>
 
     <section class="card">
@@ -722,18 +752,18 @@
 
     <section class="offer-box" id="oferta">
       <div class="offer-tag">📱 ACESSO IMEDIATO NO CELULAR</div>
-      <h2 class="card-h2" style="text-align:center;">Mini-App <span>Desafio Bumbum Africano</span> 28 Dias</h2>
-      <img class="media-img" src="img/protocol_mockup.jpg" alt="Mini-App Desafio Bumbum Africano e 3 Bônus" />
+      <h2 class="card-h2" style="text-align:center;">Mini-App <span>Método Bumbum Africano</span> 28 Dias</h2>
+      <img class="media-img" src="img/protocol_mockup.webp" alt="Mini-App Método Bumbum Africano e 3 Bônus" />
 
       <ul class="stack-list">
-        <li><div><strong>Mini-App Desafio 28 Dias no Celular</strong><br><small>Timer de 8 min integrado + checklist Dia 1 → Dia 28 + aulas em vídeo</small></div><span>R$ 197,00</span></li>
+        <li><div><strong>Mini-App Método Bumbum Africano 28 Dias</strong><br><small>Timer de 8 min integrado + checklist Dia 1 → Dia 28 + aulas em vídeo</small></div><span>R$ 197,00</span></li>
         <li class="free"><div><strong>BÔNUS 1: Protocolo Zero Celulite 30 Dias</strong><br><small>Rotina rápida para pele lisa e firme</small></div><span>GRÁTIS</span></li>
         <li class="free"><div><strong>BÔNUS 2: Guia Alimentação Firme</strong><br><small>Foco em colágeno e tônus sem dieta restritiva</small></div><span>GRÁTIS</span></li>
         <li class="free"><div><strong>BÔNUS 3: Treino Express 8 Min</strong><br><small>Sequência turbo para dias corridos e viagens</small></div><span>GRÁTIS</span></li>
       </ul>
 
       <div class="price-box">
-        <div class="price-old">De R$ 491,00 por apenas</div>
+        <div class="price-old">De R$ 197,00 por apenas</div>
         <div class="price-now">R$ 37,90</div>
         <div class="price-sub">PAGAMENTO ÚNICO · PIX OU CARTÃO · MENOS DE R$ 1,35/DIA</div>
       </div>
@@ -771,6 +801,10 @@
         <div class="faq-a">Não! Pagamento único de R$ 37,90.</div>
       </div>
     </section>
+
+    <footer class="footer">
+      © 2026 Método Bumbum Africano · Garantia Incondicional de 45 Dias
+    </footer>
   </main>
 
   <div class="sticky-bar">
@@ -800,28 +834,43 @@
       var CHECKOUT_URL = 'https://pay.kirvano.com/f75d7630-9a61-457e-b6cd-ca617df87fec';
       var BACKREDIRECT_URL = 'https://pay.kirvano.com/e7cc39a5-3784-4d47-a0a0-e597bccd004c';
 
-      // Map ?goal safely (never show "Glúteo Durinho")
       var params = new URLSearchParams(window.location.search || '');
       var rawGoal = (params.get('goal') || '').trim().toLowerCase();
       var goalMap = {
         'empinado': 'Glúteo Empinado',
-        'esculpido': 'Glúteo Firme e Redondo',
+        'esculpido': 'Glúteo Esculpido',
+        'firme e redondo': 'Glúteo Firme e Redondo',
         'durinho': 'Glúteo Firme e Redondo',
-        'redondinho': 'Glúteo Firme e Redondo'
+        'redondinho': 'Glúteo Redondinho'
       };
       var displayGoal = goalMap[rawGoal] || 'Glúteo Empinado';
       var gt = document.getElementById('goalText');
       if (gt) gt.textContent = displayGoal;
 
-      // Animate compatibility bar to 94%
       setTimeout(function () {
         var df = document.getElementById('diagFill');
         if (df) df.style.width = '94%';
       }, 120);
 
       try {
-        if (window.ttq) ttq.track('ViewContent', { content_name: 'tsl_hibrida_amnesia_glutea' });
-        if (window.fbq) fbq('track', 'ViewContent', { content_name: 'tsl_hibrida_amnesia_glutea' });
+        if (window.ttq) {
+          ttq.track('ViewContent', {
+            content_id: 'MBA-001',
+            content_type: 'product',
+            content_name: 'Método Bumbum Africano',
+            value: 37.90,
+            currency: 'BRL'
+          });
+        }
+        if (window.fbq) {
+          fbq('track', 'ViewContent', {
+            content_ids: ['MBA-001'],
+            content_type: 'product',
+            content_name: 'Método Bumbum Africano',
+            value: 37.90,
+            currency: 'BRL'
+          });
+        }
       } catch (e) {}
 
       // Optional Mini-VSL play/pause toggle (never locks scroll or CTA)
@@ -837,8 +886,7 @@
             if (p && typeof p.catch === 'function') p.catch(function () {});
           } catch (e) {}
           try {
-            if (window.ttq) ttq.track('ViewContent', { content_name: 'mini_vsl_started' });
-            if (window.fbq) fbq('track', 'ViewContent', { content_name: 'mini_vsl_started' });
+            if (window.ttq) ttq.track('MiniVSLStarted', { content_id: 'MBA-001' });
           } catch (e) {}
         });
       }
@@ -871,12 +919,21 @@
         })(qs[i]);
       }
 
-      // Backredirect: Back button -> direct R$27,90 checkout; Desktop exit intent -> R$27,90 modal
+      // Backredirect & mobile/desktop exit intent
       var isGoingCheckout = false;
       var modal = document.getElementById('backModal');
       var closeBtn = document.getElementById('closeBackModal');
       var backCtaBtn = document.getElementById('backCtaBtn');
       var exitShown = false;
+      var sawOffer = false;
+      var lastScrollY = window.scrollY || 0;
+      var idleTimer = null;
+
+      function openExitModal() {
+        if (exitShown || isGoingCheckout || !modal) return;
+        exitShown = true;
+        modal.classList.add('open');
+      }
 
       if (closeBtn && modal) {
         closeBtn.addEventListener('click', function () { modal.classList.remove('open'); });
@@ -898,28 +955,56 @@
         });
       } catch (e) {}
 
+      // Desktop exit intent
       document.addEventListener('mouseleave', function (e) {
-        if (!exitShown && !isGoingCheckout && e.clientY <= 0 && !e.relatedTarget && modal) {
-          exitShown = true;
-          modal.classList.add('open');
+        if (e.clientY <= 0 && !e.relatedTarget) openExitModal();
+      });
+
+      // Mobile exit intent: fast scroll-up after seeing #oferta, or 25s idle after reaching #oferta
+      window.addEventListener('scroll', function () {
+        var curY = window.scrollY || 0;
+        if (offerEl && !sawOffer) {
+          var rect = offerEl.getBoundingClientRect();
+          if (rect.top < window.innerHeight) {
+            sawOffer = true;
+            idleTimer = setTimeout(openExitModal, 25000);
+          }
         }
+        if (sawOffer && (lastScrollY - curY) > 180 && curY < 260) {
+          openExitModal();
+        }
+        lastScrollY = curY;
+      }, { passive: true });
+
+      ['touchstart', 'click'].forEach(function (evName) {
+        document.addEventListener(evName, function () {
+          if (idleTimer && !exitShown) {
+            clearTimeout(idleTimer);
+            if (sawOffer) idleTimer = setTimeout(openExitModal, 25000);
+          }
+        }, { passive: true });
       });
 
       window.goCheckout = function (customUrl, customVal) {
         isGoingCheckout = true;
+        if (idleTimer) clearTimeout(idleTimer);
         var base = customUrl || CHECKOUT_URL;
         var val = typeof customVal === 'number' ? customVal : 37.90;
         try {
           if (window.ttq) {
             ttq.track('InitiateCheckout', {
-              content_name: 'Metodo Bumbum Africano TSL',
+              content_id: 'MBA-001',
+              content_type: 'product',
+              content_name: 'Método Bumbum Africano',
               value: val,
               currency: 'BRL'
             });
           }
           if (window.fbq) {
             fbq('track', 'InitiateCheckout', {
-              content_name: 'Metodo Bumbum Africano TSL',
+              content_ids: ['MBA-001'],
+              content_type: 'product',
+              content_name: 'Método Bumbum Africano',
               value: val,
               currency: 'BRL'
             });
