@@ -43,6 +43,13 @@
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "zw2f6f15ma");
   </script>
+  <script>!function(i,n){i._plt=i._plt||(n&&n.timeOrigin?n.timeOrigin+n.now():Date.now())}(window,performance);</script>
+  <link rel="preload" href="https://scripts.converteai.net/8de8224a-8c68-4248-b215-2b5c1d360cfb/players/6b2f28ddf5fcf383e5390401/v4/player.js" as="script" />
+  <link rel="preload" href="https://scripts.converteai.net/lib/js/smartplayer-wc/v4/smartplayer.js" as="script" />
+  <link rel="dns-prefetch" href="https://cdn.converteai.net" />
+  <link rel="dns-prefetch" href="https://scripts.converteai.net" />
+  <link rel="dns-prefetch" href="https://images.converteai.net" />
+  <link rel="dns-prefetch" href="https://license.vturb.com" />
 
   <style>
     :root {
@@ -563,21 +570,16 @@
     </h1>
     <p class="vsl-subhead">Assista com o som ligado: o acesso com 87% de desconto só libera no final do vídeo.</p>
 
-    <div class="vsl-wrap" id="vslWrap">
-      <video id="vslVideo" playsinline webkit-playsinline preload="auto" muted>
-        <source src="../funil/video/vsl.mp4" type="video/mp4" />
-      </video>
-
-      <div class="vsl-overlay" id="vslOverlay">
-        <div class="vsl-sound-pill">
-          <span>🔊 TOQUE PARA ATIVAR O SOM</span>
-          <small style="font-size:11px;font-weight:600;opacity:0.92;">Seu vídeo personalizado já começou</small>
-        </div>
-      </div>
-
-      <div class="vsl-progress-bar">
-        <div class="vsl-progress-fill" id="vslProgressFill"></div>
-      </div>
+    <div class="vsl-wrap" id="vslWrap" style="padding:0;background:#000;">
+      <vturb-smartplayer id="vid-6b2f28ddf5fcf383e5390401" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;">
+        <div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 177.77777777777777% 0 0; z-index: 0; background-color: black;"></div>
+      </vturb-smartplayer>
+      <script type="text/javascript">
+        var s=document.createElement("script");
+        s.src="https://scripts.converteai.net/8de8224a-8c68-4248-b215-2b5c1d360cfb/players/6b2f28ddf5fcf383e5390401/v4/player.js";
+        s.async=!0;
+        document.head.appendChild(s);
+      </script>
     </div>
 
     <p class="vsl-hint" id="vslHint">Assista até o final para liberar o acesso ao protocolo com desconto.</p>
@@ -764,13 +766,9 @@
         });
       } catch (e) {}
 
-      var vid = document.getElementById('vslVideo');
-      var overlay = document.getElementById('vslOverlay');
-      var fill = document.getElementById('vslProgressFill');
       var offerEl = document.getElementById('offerStack');
       var hintEl = document.getElementById('vslHint');
       var userStarted = false;
-      var maxWatched = 0;
 
       var lc = document.getElementById('liveCount');
       var baseViewers = 214;
@@ -779,49 +777,20 @@
         if (lc) lc.textContent = String(baseViewers);
       }, 5200);
 
-      if (vid) {
-        vid.muted = true;
-        safePlay(vid);
-
-        if (overlay) {
-          overlay.addEventListener('click', function () {
+      // Sync offer unlock & ViewContent with VTurb SmartPlayer instance
+      setInterval(function () {
+        try {
+          var inst = window.smartplayer && window.smartplayer.instances && window.smartplayer.instances[0];
+          if (!inst || !inst.video) return;
+          var cur = Number(inst.video.currentTime || 0);
+          if (!userStarted && cur > 1 && !inst.video.muted) {
             userStarted = true;
-            overlay.classList.add('hidden');
-            safeSetTime(vid, 0);
-            vid.muted = false;
-            safePlay(vid);
-            try {
-              if (window.ttq) ttq.track('ViewContent', { content_id: 'vsl_bumbum_africano', content_name: 'vsl_started' });
-            } catch (e) {}
-            try {
-              if (window.fbq) fbq('track', 'ViewContent', { content_name: 'vsl_started' });
-            } catch (e) {}
-          });
-        }
-
-        vid.addEventListener('pause', function () {
-          if (userStarted && !vid.ended && !document.hidden) safePlay(vid);
-        });
-
-        vid.addEventListener('seeking', function () {
-          if (userStarted && Math.abs((vid.currentTime || 0) - maxWatched) > 1.5) {
-            safeSetTime(vid, maxWatched);
+            try { if (window.ttq) ttq.track('ViewContent', { content_id: 'vsl_bumbum_africano', content_name: 'vsl_started' }); } catch (e) {}
+            try { if (window.fbq) fbq('track', 'ViewContent', { content_name: 'vsl_started' }); } catch (e) {}
           }
-        });
-
-        vid.addEventListener('timeupdate', function () {
-          if (!userStarted) return;
-          var cur = vid.currentTime || 0;
-          if (cur > maxWatched) maxWatched = cur;
-
-          var dur = (isFinite(vid.duration) && vid.duration > 0) ? vid.duration : 613;
-          var r = Math.min(1, Math.max(0, cur / dur));
-          var visualPct = Math.pow(r, 0.45) * 100;
-          if (fill) fill.style.width = visualPct.toFixed(2) + '%';
-
           if (!offerUnlocked && cur >= OFFER_UNLOCK_SECONDS) unlockOffer();
-        });
-      }
+        } catch (e) {}
+      }, 1000);
 
       if (window.location.search.indexOf('unlock=1') !== -1) unlockOffer();
 
