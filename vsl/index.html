@@ -83,22 +83,22 @@
       width: 100%;
       max-width: 440px;
       margin: 0 auto;
-      padding: 16px 20px 44px;
+      padding: 10px 18px 40px;
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 12px;
     }
 
     .top-brand {
       display: flex;
       align-items: center;
       justify-content: center;
-      padding-bottom: 4px;
+      padding-bottom: 0;
     }
 
     .logo {
-      height: 30px;
+      height: 24px;
       width: auto;
       object-fit: contain;
     }
@@ -162,13 +162,13 @@
 
     .vsl-headline {
       font-family: var(--font-display);
-      font-size: 21px;
+      font-size: 18px;
       font-weight: 800;
-      line-height: 1.22;
+      line-height: 1.2;
       text-align: center;
       letter-spacing: -0.02em;
       color: var(--fg);
-      margin-top: -4px;
+      margin-top: -2px;
     }
 
     .vsl-headline span { color: var(--accent); }
@@ -730,7 +730,7 @@
     (function () {
       var CHECKOUT_URL = 'https://pay.kirvano.com/f75d7630-9a61-457e-b6cd-ca617df87fec';
       var BACKREDIRECT_URL = '../oferta/';
-      var OFFER_UNLOCK_SECONDS = 315; // 5m15s (mecanismo explicado)
+      var OFFER_UNLOCK_SECONDS = 210; // 3m30s (otimizado apos retencao VTurb)
       var offerUnlocked = false;
       var goingToCheckout = false;
 
